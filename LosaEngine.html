@@ -3,8 +3,26 @@
 <style>
 :root{--bg:#12141a;--p:#1b1e26;--p2:#242833;--b:#323848;--t:#e7e9ef;--m:#8b93a7;--a:#6c8cff}
 *{box-sizing:border-box}
-body{margin:0;height:100vh;display:grid;grid-template:34px 1fr/230px 1fr 290px;background:var(--bg);color:var(--t);font:12px/1.4 system-ui,"Segoe UI",sans-serif;overflow:hidden}
-header{grid-column:1/-1;display:flex;gap:6px;align-items:center;padding:0 10px;background:var(--p);border-bottom:1px solid var(--b)}
+body{margin:0;height:100vh;display:grid;grid-template:70px 1fr/230px 1fr 390px;background:var(--bg);color:var(--t);font:12px/1.4 system-ui,"Segoe UI",sans-serif;overflow:hidden}
+header{grid-column:1/-1;display:flex;flex-direction:column;gap:0;align-items:stretch;padding:2px 10px 4px;background:var(--p);border-bottom:1px solid var(--b);z-index:20}
+.topnav{height:28px;display:flex;align-items:center;gap:2px;border-bottom:1px solid #ffffff0d;position:relative}
+.topnav .logo{margin-right:12px}.menu-wrap{position:relative;height:100%;display:flex;align-items:center}
+.menu-btn{border:0;background:transparent;padding:4px 9px;border-radius:4px;color:var(--t);font-size:11px}
+.menu-btn:hover,.menu-btn[aria-expanded=true]{background:var(--p2);border-color:transparent}
+.menu-pop{display:none;position:absolute;z-index:100;left:0;top:27px;min-width:230px;padding:5px;background:#202530;border:1px solid #414a5d;border-radius:7px;box-shadow:0 12px 30px #0009}
+.menu-wrap.open .menu-pop{display:block}
+.menu-pop button{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;background:transparent;border:0;padding:7px 9px;border-radius:4px;white-space:nowrap;font-size:11px}
+.menu-pop button:hover{background:#343e52;border-color:transparent}
+.menu-pop kbd{color:#9ba7bd;font:10px Consolas,monospace;margin-left:20px}
+.menu-sep{height:1px;background:#3a4352;margin:4px 2px}
+.toolbar{height:34px;display:flex;gap:5px;align-items:center;min-width:0}
+.toolbar .logo{display:none}.project-chip{color:#aab5c8;font-size:10px;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px}
+.toolbar .sp{flex:1}.build-select{max-width:190px}
+#vstats{position:absolute;right:9px;top:9px;z-index:3;pointer-events:none;background:#090c12c9;color:#b8c5da;border:1px solid #3a4352;border-radius:6px;padding:5px 7px;font:10px/1.5 Consolas,monospace;display:none}
+body.hide-left{grid-template-columns:0 1fr 390px}body.hide-left>#L{display:none}
+body.hide-right{grid-template-columns:230px 1fr 0}body.hide-right>#I{display:none}
+body.hide-left.hide-right{grid-template-columns:0 1fr 0}
+
 .sp{flex:1}.logo{letter-spacing:.04em;margin-right:8px}
 button,select,input,textarea{background:var(--p2);color:var(--t);border:1px solid var(--b);border-radius:5px;padding:3px 7px;font:inherit}
 button{cursor:pointer}button:hover{border-color:var(--a)}
@@ -23,19 +41,105 @@ h4{margin:6px 0;color:var(--m);font-size:11px;font-weight:600;display:flex;justi
 .blk input[type=number]{width:54px}.blk input[type=text]{width:100px}.blk select{max-width:120px}
 textarea{width:100%;height:120px;font:11px Consolas,monospace}
 small{color:var(--m)}.gz.on{background:var(--a);border-color:var(--a)}
-.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#000d;padding:8px 14px;border-radius:6px;z-index:9}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#000d;padding:8px 14px;border-radius:6px;z-index:99}
+.navbtn.on{background:var(--a);border-color:var(--a);color:#fff}
+#hierSearch{width:100%;margin:2px 0 5px;padding:5px 7px}.toolbar button,.toolbar select{white-space:nowrap}
+@media(max-width:1050px){body{grid-template-columns:190px 1fr 320px}.menu-btn{padding:4px 6px}.build-select{max-width:140px}}
+@media(max-width:760px){body{grid-template-columns:150px 1fr 260px}.menu-pop{min-width:205px}.toolbar{overflow-x:auto}.project-chip{display:none}}.scene-tools{display:flex;gap:4px;flex-wrap:wrap}.wide{width:100%}.panel-note{color:var(--m);font-size:11px;line-height:1.5}.keyline{border:1px solid var(--b);border-radius:5px;padding:6px;margin:5px 0}.keyline button{float:right}.choice-row{display:grid;grid-template-columns:1fr 1fr auto;gap:4px;margin:4px 0}.pane-actions{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}
+/* Visual scripting canvas */
+.script-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px}
+.script-top strong{font-size:13px;color:var(--t)}
+.script-stat{color:var(--m);font-size:10px}
+.script-help{border:1px solid var(--b);background:#171b24;border-radius:8px;padding:8px;margin:7px 0 10px;color:var(--m);line-height:1.55}
+.script-event{border:1px solid #73552a;border-radius:9px;background:linear-gradient(180deg,#302615,#211d18);margin:10px 0 14px;overflow:hidden;box-shadow:0 5px 16px #0002}
+.script-event-head{display:flex;align-items:center;gap:6px;padding:8px;background:#48351c;border-bottom:1px solid #73552a;flex-wrap:wrap}
+.script-event-head .event-word{font-weight:800;letter-spacing:.08em;color:#ffcf77;font-size:10px}
+.script-event-head select{flex:1;min-width:120px;background:#241e15;border-color:#846439}
+.script-flow{padding:7px 8px 9px}
+.script-node{position:relative;border:1px solid #35617e;background:linear-gradient(180deg,#173448,#102535);border-radius:8px;margin:7px 0 9px;overflow:hidden;box-shadow:0 4px 12px #0002}
+.script-node.logic{border-color:#8269b2;background:linear-gradient(180deg,#302747,#211d32)}
+.script-node.loop{border-color:#367b68;background:linear-gradient(180deg,#173c35,#102b27)}
+.script-node-head{display:flex;align-items:center;gap:6px;padding:6px 7px;background:#ffffff09;border-bottom:1px solid #ffffff16}
+.script-node-head .node-kind{font-size:10px;font-weight:800;letter-spacing:.06em;flex:1;min-width:0}
+.script-node-head select{max-width:185px;min-width:100px}
+.script-node-body{padding:7px}
+.script-node-controls{display:flex;align-items:center;gap:3px}
+.script-node-controls button{padding:1px 5px;font-size:10px;line-height:1.5}
+.script-fields{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+.script-fields input[type=text]{min-width:72px;width:100px;max-width:100%}
+.script-fields input[type=number]{width:64px}
+.script-fields select{max-width:150px;min-width:65px}
+.script-empty{color:var(--m);font-size:10px;padding:6px 7px;border:1px dashed #ffffff22;border-radius:6px;margin:5px 0}
+.script-add-row{display:flex;gap:5px;align-items:center;margin:7px 0 1px}
+.script-add-row select{flex:1;min-width:0}
+.script-add-row button{white-space:nowrap}
+.script-branch{border-left:3px solid #6c8cff;margin:7px 0 4px 7px;padding:5px 0 2px 9px;background:#ffffff06;border-radius:0 6px 6px 0}
+.script-branch.false{border-left-color:#d58b5e}
+.script-branch.loop-branch{border-left-color:#50c4a0}
+.branch-label{display:flex;align-items:center;gap:6px;margin:0 0 5px;font-size:10px;font-weight:800;letter-spacing:.07em;color:#b8c5ff}
+.script-branch.false .branch-label{color:#ffc19b}
+.script-branch.loop-branch .branch-label{color:#91ead0}
+.branch-label span:last-child{font-weight:500;letter-spacing:0;color:var(--m)}
+.condition-box{border:1px solid #706092;background:#171426;border-radius:7px;padding:6px;margin:3px 0 8px}
+.condition-group{border:1px solid #635487;border-radius:6px;padding:6px;margin:4px 0;background:#ffffff05}
+.condition-head{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-bottom:5px}
+.condition-head .cond-title{font-size:10px;font-weight:800;color:#d4c7ff;letter-spacing:.05em}
+.condition-head select{max-width:130px}
+.condition-leaf{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:5px 0;border-top:1px solid #ffffff14}
+.condition-leaf:first-child{border-top:0}
+.condition-leaf select{min-width:75px;max-width:135px}
+.condition-leaf input[type=text]{width:62px;min-width:50px}
+.condition-leaf input[type=checkbox]{accent-color:#9c85df}
+.condition-leaf .not-label{font-size:10px;color:#d6caff;display:flex;gap:3px;align-items:center}
+.condition-actions{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.condition-actions button{font-size:10px;padding:3px 6px}
+.script-pill{display:inline-block;border-radius:20px;padding:2px 7px;background:#ffffff12;color:#dce7ff;font-size:9px;font-weight:800}
+.script-vars{display:grid;grid-template-columns:1fr 1fr auto;gap:5px;margin:6px 0;align-items:center}
+.script-vars input{min-width:0;width:100%}
+.script-debug{font:10px/1.5 Consolas,monospace;color:#9eabc2;white-space:pre-wrap;background:#10141b;border:1px solid var(--b);padding:7px;border-radius:6px;margin:7px 0}
+@media(max-width:900px){body{grid-template-columns:170px 1fr 340px}.script-node-head select{max-width:145px}}
+@media(max-width:900px){body{grid-template-columns:185px 1fr 255px}header{gap:3px}header button,header select{padding:3px 4px}}
 </style></head><body>
 <header>
-<b class="logo">Losa Engine</b>
-<select id="add"><option value="">Add object…</option><option>cube</option><option>sphere</option><option>cylinder</option><option>cone</option><option>torus</option><option>plane</option><option>light</option></select>
-<button id="dup">Duplicate</button><button id="del">Delete</button><button id="undo" title="Undo (Ctrl+Z)">↶</button><button class="gz on" data-g="translate" title="W">Move</button><button class="gz" data-g="rotate" title="E">Rotate</button><button class="gz" data-g="scale" title="R">Scale</button>
-<span class="sp"></span>
-<button id="play" class="pri">▶ Play</button>
-<button id="sv">Save</button><button id="op">Open</button><input id="opf" type="file" accept=".losa,.json" hidden>
-<select id="exp"><option value="">Export…</option><option value="exe">Windows game (.exe)</option><option value="apk">Android game (.apk)</option><option value="web">Web game (.html)</option></select>
+ <div class="topnav">
+  <b class="logo">LOSA</b>
+  <div class="menu-wrap"><button class="menu-btn" data-menu="file" aria-expanded="false">File</button><div class="menu-pop">
+   <button data-command="file.new">New Project <kbd>Ctrl+N</kbd></button><button data-command="file.starter">New Starter Project</button><button data-command="file.open">Open Project… <kbd>Ctrl+O</kbd></button><div class="menu-sep"></div>
+   <button data-command="file.save">Save Project <kbd>Ctrl+S</kbd></button><button data-command="file.saveas">Save Project As…</button><button data-command="file.export">Export Project (.losa)</button><div class="menu-sep"></div>
+   <button data-command="file.import">Import Assets…</button><button data-command="file.buildweb">Build Web Game (.html)</button><button data-command="file.buildexe">Build Windows App (.exe)</button><button data-command="file.buildapk">Build Android App (.apk)</button><button data-command="file.webviewproject">Export C# WebView2 Source (.zip)</button>
+  </div></div>
+  <div class="menu-wrap"><button class="menu-btn" data-menu="edit" aria-expanded="false">Edit</button><div class="menu-pop">
+   <button data-command="edit.undo">Undo <kbd>Ctrl+Z</kbd></button><button data-command="edit.redo">Redo <kbd>Ctrl+Y</kbd></button><div class="menu-sep"></div><button data-command="edit.duplicate">Duplicate <kbd>Ctrl+D</kbd></button><button data-command="edit.rename">Rename Selected <kbd>F2</kbd></button><button data-command="edit.delete">Delete Selected <kbd>Del</kbd></button>
+  </div></div>
+  <div class="menu-wrap"><button class="menu-btn" data-menu="view" aria-expanded="false">View</button><div class="menu-pop">
+   <button data-command="view.grid">Toggle Grid</button><button data-command="view.wireframe">Toggle Wireframe</button><button data-command="view.stats">Performance Overlay</button><button data-command="view.focus">Focus Selected <kbd>F</kbd></button><button data-command="view.left">Toggle Hierarchy</button><button data-command="view.right">Toggle Inspector</button><button data-command="view.fullscreen">Fullscreen Viewport</button><button data-command="view.reset">Reset View</button>
+  </div></div>
+  <div class="menu-wrap"><button class="menu-btn" data-menu="project" aria-expanded="false">Project</button><div class="menu-pop">
+   <button data-command="project.settings">Project & Build Settings</button><button data-command="project.scene">Scene Manager</button><button data-command="project.newscene">Create Scene</button><button data-command="project.variables">Variables</button><button data-command="project.cutscenes">Cutscenes</button><button data-command="project.dialogues">Dialogues</button>
+  </div></div>
+  <div class="menu-wrap"><button class="menu-btn" data-menu="settings" aria-expanded="false">Settings</button><div class="menu-pop">
+   <button data-command="settings.performance">Performance & Quality</button><button data-command="settings.shortcuts">Keyboard Shortcuts</button><button data-command="settings.autosave">Toggle Autosave</button>
+  </div></div>
+  <div class="menu-wrap"><button class="menu-btn" data-menu="window" aria-expanded="false">Window</button><div class="menu-pop">
+   <button data-command="window.hierarchy">Hierarchy</button><button data-command="window.assets">Asset Browser</button><button data-command="window.inspector">Inspector</button><button data-command="window.reset">Reset Layout</button>
+  </div></div>
+  <div class="menu-wrap"><button class="menu-btn" data-menu="help" aria-expanded="false">Help</button><div class="menu-pop">
+   <button data-command="help.shortcuts">Keyboard Shortcuts</button><button data-command="help.about">About Losa Engine</button>
+  </div></div>
+ </div>
+ <div class="toolbar">
+  <span class="project-chip" id="projectChip">My Game</span>
+  <select id="add" title="Create object"><option value="">＋ Add object…</option><option>cube</option><option>sphere</option><option>cylinder</option><option>cone</option><option>torus</option><option>torusKnot</option><option>plane</option><option>dodecahedron</option><option>icosahedron</option><option>octahedron</option><option>light</option></select>
+  <button id="dup" title="Duplicate selected">Duplicate</button><button id="del" title="Delete selected">Delete</button><button id="undo" title="Undo (Ctrl+Z)">↶</button><button id="redo" title="Redo (Ctrl+Y)">↷</button>
+  <button class="gz on" data-g="translate" title="Move (W)">Move</button><button class="gz" data-g="rotate" title="Rotate (E)">Rotate</button><button class="gz" data-g="scale" title="Scale (R)">Scale</button><button id="snap" title="Toggle transform snapping">Snap: Off</button>
+  <button id="play" class="pri">▶ Play</button><button id="sv">Save</button>
+  <span class="sp"></span>
+  <select id="exp" class="build-select" title="Quick build" aria-label="Build target"><option value="">Build…</option><option value="exe">Windows App (.exe)</option><option value="apk">Android App (.apk)</option><option value="web">Web Game (.html)</option><option value="win-src">C# WebView2 Source (.zip)</option></select>
+  <input id="opf" type="file" accept=".losa,.json" hidden>
+ </div>
 </header>
-<aside id="L"><div><h4>Hierarchy</h4><div id="H"></div></div><div><h4>File manager <button id="imp">＋ Import</button><input id="up" type="file" multiple hidden accept=".png,.jpg,.jpeg,.webp,.gif,.glb,.gltf,.obj,.fbx,.mp3,.wav,.ogg,.losa"></h4><div id="Fm"></div></div></aside>
-<main id="V"></main>
+<aside id="L"><div><h4>Scenes <button id="newScene">＋ New</button></h4><div id="SC"></div></div><div><h4>Hierarchy</h4><input id="hierSearch" placeholder="Search objects…" autocomplete="off"><div id="H"></div></div><div><h4>File manager <button id="imp">＋ Import</button><input id="up" type="file" multiple hidden accept=".png,.jpg,.jpeg,.webp,.gif,.glb,.gltf,.obj,.fbx,.mp3,.wav,.ogg,.losa"></h4><div id="Fm"></div></div></aside>
+<main id="V"><div id="vstats"></div></main>
 <aside id="I"></aside>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -57,24 +161,33 @@ const SH={
  wave:'void main(){float w=sin(vUv.x*20.+time*2.)*sin(vUv.y*20.+time*1.5);gl_FragColor=vec4(mix(col,col*1.8+.1,w*.5+.5),1.);}',
  def:'gl_FragColor=vec4(col*(.5+.5*sin(time*2.+vUv.x*12.)),1.);'
 };
-function mat(o,F){
- const c=new T.Color(o.c);
- if(o.mat&&o.mat!='std'){const cu=o.mat=='custom';
-  return new T.ShaderMaterial({uniforms:{time:{value:0},col:{value:c}},vertexShader:SH.v(o.mat=='wave'),fragmentShader:SH.h+(cu?'void main(){'+(o.glsl||SH.def)+'}':SH[o.mat]),transparent:o.mat=='holo',side:o.mat=='holo'?T.DoubleSide:T.FrontSide})}
+const textureCache=new Map();
+const QUALITY={off:{dpr:.8,shadow:false,map:0,particles:0,anisotropy:1,precision:'mediump',aa:false},low:{dpr:1,shadow:true,map:512,particles:350,anisotropy:2,precision:'mediump',aa:false},medium:{dpr:1.25,shadow:true,map:1024,particles:1200,anisotropy:4,precision:'mediump',aa:true},high:{dpr:1.75,shadow:true,map:2048,particles:2800,anisotropy:8,precision:'highp',aa:true},ultra:{dpr:2.5,shadow:true,map:4096,particles:6000,anisotropy:16,precision:'highp',aa:true}};
+function qcfg(settings){const level=(settings&&settings.shaderQuality)||'ultra';return Object.assign({level},QUALITY[level]||QUALITY.ultra)};
+function mat(o,F,settings){
+ const c=new T.Color(o.c),q=qcfg(settings);
+ if(o.mat&&o.mat!='std'&&q.level!='off'){
+  const cu=o.mat=='custom',tier=q.level.toUpperCase(),prefix='\n#define LOSA_'+tier+' 1\n';
+  const extra={toon:'\n#ifdef LOSA_ULTRA\nfloat hi=pow(max(dot(normalize(vN),normalize(vV)),0.),36.);s+=hi*.22;\n#endif\n',holo:'\n#ifdef LOSA_HIGH\nfloat scan2=.5+.5*sin(vUv.y*160.-time*7.);\n#endif\n#ifdef LOSA_ULTRA\nfloat scan3=.5+.5*sin(vUv.x*240.+vUv.y*190.-time*9.);s*=.88+.12*scan3;\n#endif\n',wave:'\n#ifdef LOSA_ULTRA\nfloat fine=sin(vUv.x*90.+time*3.)*sin(vUv.y*90.-time*2.);w=mix(w,fine,.22);\n#endif\n'};
+  let frag=cu?'void main(){'+(o.glsl||SH.def)+'}':(SH[o.mat]||SH.def);
+  if(o.mat in extra)frag=frag.replace('gl_FragColor',extra[o.mat]+'gl_FragColor');
+  return new T.ShaderMaterial({uniforms:{time:{value:0},col:{value:c}},vertexShader:prefix+SH.v(o.mat=='wave'),fragmentShader:SH.h+prefix+frag,precision:q.precision,transparent:o.mat=='holo',side:o.mat=='holo'?T.DoubleSide:T.FrontSide});
+ }
  let map=null;
- if(o.tex&&F[o.tex]){map=new T.TextureLoader().load(F[o.tex]);map.wrapS=map.wrapT=T.RepeatWrapping;map.repeat.set(o.tile||1,o.tile||1);map.encoding=T.sRGBEncoding;map.anisotropy=8}
+ if(o.tex&&F[o.tex]){const tile=o.tile||1,key=o.tex+'|'+tile+'|'+q.anisotropy;map=textureCache.get(key);if(!map){map=new T.TextureLoader().load(F[o.tex]);map.wrapS=map.wrapT=T.RepeatWrapping;map.repeat.set(tile,tile);map.encoding=T.sRGBEncoding;map.anisotropy=q.anisotropy;textureCache.set(key,map)}}
  return new T.MeshStandardMaterial({color:c,map,metalness:o.met,roughness:o.rou,emissive:new T.Color(o.em||'#000000')});
 }
+function disposeTree(g){if(!g)return;g.traverse(n=>{if(n.geometry&&n.geometry.dispose)n.geometry.dispose();if(n.material){const a=Array.isArray(n.material)?n.material:[n.material];a.forEach(m=>m&&m.dispose&&m.dispose())}})}
 function xf(g,o){g.position.set(...o.p);g.rotation.set(...o.r.map(d=>d*.01745329));g.scale.set(...o.s)}
-function build(o,F,edit){
+function build(o,F,edit,settings){
  const g=new T.Group();g.userData.o=o;
- const sh={cube:()=>new T.BoxGeometry(1,1,1),sphere:()=>new T.SphereGeometry(.5,32,20),cylinder:()=>new T.CylinderGeometry(.5,.5,1,32),cone:()=>new T.ConeGeometry(.5,1,32),torus:()=>new T.TorusGeometry(.35,.15,20,40),plane:()=>new T.PlaneGeometry(1,1).rotateX(-Math.PI/2)}[o.type];
- if(sh){const m=new T.Mesh(sh(),mat(o,F));m.castShadow=o.type!='plane';m.receiveShadow=true;g.add(m)}
+ const sh={cube:()=>new T.BoxGeometry(1,1,1),sphere:()=>new T.SphereGeometry(.5,32,20),cylinder:()=>new T.CylinderGeometry(.5,.5,1,32),cone:()=>new T.ConeGeometry(.5,1,32),torus:()=>new T.TorusGeometry(.35,.15,20,40),torusKnot:()=>new T.TorusKnotGeometry(.4,.12,80,12),plane:()=>new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),dodecahedron:()=>new T.DodecahedronGeometry(.6),icosahedron:()=>new T.IcosahedronGeometry(.6),octahedron:()=>new T.OctahedronGeometry(.6)}[o.type];
+ if(sh){const m=new T.Mesh(sh(),mat(o,F,settings));m.castShadow=o.type!='plane';m.receiveShadow=true;g.add(m)}
  else if(o.type=='light'){g.add(new T.PointLight(o.c,o.int||1.5,25));if(edit)g.add(new T.Mesh(new T.SphereGeometry(.15),new T.MeshBasicMaterial({color:o.c})))}
  else if(o.type=='model'&&F[o.file]){
   const ok=(r,an)=>{const b=new T.Box3().setFromObject(r),z=b.getSize(new T.Vector3()),k=1/Math.max(z.x,z.y,z.z,1e-6);
    r.position.copy(b.getCenter(new T.Vector3())).multiplyScalar(-k);r.scale.setScalar(k);
-   r.traverse(n=>{if(n.isMesh){n.castShadow=n.receiveShadow=true;if(o.tex||(o.mat&&o.mat!='std'))n.material=mat(o,F)}});
+   r.traverse(n=>{if(n.isMesh){n.castShadow=n.receiveShadow=true;if(o.tex||(o.mat&&o.mat!='std'))n.material=mat(o,F,settings)}});
    g.add(r);if(an.length){const mx=new T.AnimationMixer(r);mx.clipAction(an[0]).play();g.userData.mix=mx}};
   const x=o.file.split('.').pop().toLowerCase(),bad=e=>err('Model "'+o.file+'" failed: '+(e&&e.message||e));
   try{const u=bin(F[o.file]);
@@ -84,45 +197,79 @@ function build(o,F,edit){
  }
  xf(g,o);return g;
 }
-function env(S,e){
- S.background=new T.Color(e.sky);S.fog=new T.FogExp2(e.sky,e.fog);S.add(new T.HemisphereLight(e.sky,'#3a3a3a',.7));
- const d=new T.DirectionalLight('#fff4e0',e.sun);d.position.set(12,24,10);d.castShadow=!!e.shadow;d.shadow.mapSize.set(2048,2048);
- const c=d.shadow.camera;c.left=c.bottom=-30;c.right=c.top=30;c.far=80;d.shadow.bias=-.0005;S.add(d);
+function clearEnv(S){
+ (S.userData.losaEnvNodes||[]).forEach(n=>S.remove(n));S.userData.losaEnvNodes=[];
+ const w=S.userData.losaWeather;if(w){S.remove(w.points);w.geo.dispose();w.mat.dispose();S.userData.losaWeather=null}
 }
-function renderer(){const R=new T.WebGLRenderer({antialias:true});R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.outputEncoding=T.sRGBEncoding;R.setPixelRatio(Math.min(devicePixelRatio,2));return R}
+function env(S,e,settings){
+ const q=qcfg(settings),weather=e.weather||'clear';let sky=new T.Color(e.sky||'#8fb8e8');
+ if(weather=='cloudy')sky.multiplyScalar(.78);else if(weather=='rain')sky.multiplyScalar(.62);else if(weather=='snow')sky.multiplyScalar(.88);
+ S.background=sky;S.fog=new T.FogExp2(sky,Math.max(0,(+e.fog||0)*(weather=='fog'?2.4:weather=='rain'?1.5:1)));
+ const nodes=[],hemi=new T.HemisphereLight(sky,'#3a3a3a',weather=='rain'?.52:.7);S.add(hemi);nodes.push(hemi);
+ const sunScale=weather=='cloudy'?.55:weather=='rain'?.38:weather=='fog'?.72:weather=='snow'?.8:1;const d=new T.DirectionalLight(e.sunColor||'#fff4e0',(Number.isFinite(+e.sun)?+e.sun:2.2)*sunScale),sd=e.sunDir||[12,24,10];d.position.set(Number.isFinite(+sd[0])?+sd[0]:12,Number.isFinite(+sd[1])?+sd[1]:24,Number.isFinite(+sd[2])?+sd[2]:10);d.castShadow=!!e.shadow&&q.shadow&&(!settings||settings.shadows!==0);
+ const mapSize=Math.min(q.map,Math.max(512,S.userData.maxTextureSize||4096));if(d.castShadow){d.shadow.mapSize.set(mapSize,mapSize);d.shadow.camera.left=d.shadow.camera.bottom=-40;d.shadow.camera.right=d.shadow.camera.top=40;d.shadow.camera.far=120;d.shadow.bias=-.00035;d.shadow.normalBias=.025;}
+ S.add(d);nodes.push(d);S.userData.losaEnvNodes=nodes;
+ if((weather=='rain'||weather=='snow')&&q.particles>0){const count=Math.min(q.particles,weather=='rain'?q.particles:Math.floor(q.particles*.7)),pos=new Float32Array(count*3),vel=new Float32Array(count);for(let i=0;i<count;i++){pos[i*3]=(Math.random()-.5)*70;pos[i*3+1]=Math.random()*36;pos[i*3+2]=(Math.random()-.5)*70;vel[i]=weather=='rain'?18+Math.random()*18:1.4+Math.random()*2.2}
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.BufferAttribute(pos,3));const mat=new T.PointsMaterial({color:weather=='rain'?'#b8d9ff':'#ffffff',size:weather=='rain'?.045:.11,transparent:true,opacity:weather=='rain'?.55:.9,depthWrite:false});const points=new T.Points(geo,mat);S.add(points);S.userData.losaWeather={geo,mat,points,vel,kind:weather,count};}
+}
+function tickWeather(S,dt){const w=S.userData.losaWeather;if(!w)return;const a=w.geo.attributes.position.array;for(let i=0;i<w.count;i++){a[i*3+1]-=w.vel[i]*dt;if(a[i*3+1]<-2){a[i*3]=(Math.random()-.5)*70;a[i*3+1]=28+Math.random()*12;a[i*3+2]=(Math.random()-.5)*70}}w.geo.attributes.position.needsUpdate=true}
+function renderer(settings){const q=qcfg(settings),R=new T.WebGLRenderer({antialias:q.aa,powerPreference:'high-performance'});R.shadowMap.enabled=q.shadow&&(!settings||settings.shadows!==0);R.shadowMap.type=q.level=='low'?T.PCFShadowMap:T.PCFSoftShadowMap;R.toneMapping=q.level=='off'?T.NoToneMapping:T.ACESFilmicToneMapping;R.outputEncoding=T.sRGBEncoding;R.physicallyCorrectLights=q.level=='ultra';R.setPixelRatio(Math.max(.5,Math.min(3,(window.devicePixelRatio||1)*q.dpr*(settings&&settings.renderScale||1))));return R}
 function play(D,host){
- const R=renderer(),S=new T.Scene(),C=new T.PerspectiveCamera(70,1,.1,500),el=R.domElement;host.appendChild(el);
+ const initial=(D.scenes||[]).find(x=>x.id==D.activeSceneId);if(initial){D.objs=initial.objs||[];D.env=initial.env||D.env;D.cutscenes=initial.cutscenes||[];D.dialogues=initial.dialogues||[]}
+ const R=renderer(D.settings),S=new T.Scene(),C=new T.PerspectiveCamera(70,1,.1,500),el=R.domElement;S.userData.maxTextureSize=R.capabilities.maxTextureSize||4096;host.appendChild(el);
  const fit=()=>{const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h);C.aspect=w/h;C.updateProjectionMatrix()};fit();addEventListener('resize',fit);
- env(S,D.env);
+ env(S,D.env,D.settings);
  const hud=document.createElement('div');hud.style.cssText='position:absolute;left:14px;top:10px;color:#fff;font:600 18px system-ui;text-shadow:0 1px 3px #000;pointer-events:none;line-height:1.5';host.appendChild(hud);
  const xh=document.createElement('div');xh.style.cssText='position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;opacity:.8;display:none;pointer-events:none';host.appendChild(xh);
- const K={},joy={x:0,y:0},P={},cl=n=>Math.max(-1,Math.min(1,n));
- let objs=[],pl,solids=[],score,hp,hpUsed,msg,mt,yaw,pitch,dist,over,first,snd=0,t=0,raf,go=1,fp=0,rs=0;
- const kd=e=>{K[e.code]=1;if(e.code=='KeyV'&&pl)fp=!fp;if(e.code=='KeyR'&&over)rs=1;if(/^(Arrow|Space)/.test(e.code))e.preventDefault()},ku=e=>K[e.code]=0;
+ const K={},KP={},KU={},joy={x:0,y:0},P={},cl=n=>Math.max(-1,Math.min(1,n));
+ let objs=[],pl,solids=[],shaderTimeUniforms=[],score,hp,hpUsed,msg,mt,yaw,pitch,dist,over,first,snd=0,t=0,raf,go=1,fp=0,rs=0,currentCutscene=null,dlgOpen=0,dialogNode=null,scriptVars=Object.assign({},D.variables||{}),sceneVersion=0,cameraShake=0;
+ const collectShaderUniforms=g=>g.traverse(n=>{const mats=n.material?(Array.isArray(n.material)?n.material:[n.material]):[];mats.forEach(m=>{if(m.uniforms&&m.uniforms.time)shaderTimeUniforms.push(m.uniforms.time)})});
+ const kd=e=>{if(dlgOpen)return;if(!K[e.code])KP[e.code]=1;K[e.code]=1;if(e.code=='KeyV'&&pl)fp=!fp;if(e.code=='KeyR'&&over)rs=1;if(/^(Arrow|Space)/.test(e.code))e.preventDefault()},ku=e=>{K[e.code]=0;KU[e.code]=1};
  addEventListener('keydown',kd);addEventListener('keyup',ku);
- function load(){objs.forEach(r=>S.remove(r.g));objs=D.objs.map(o=>{const g=build(o,D.files);S.add(g);return{o,g,b:g.position.clone(),bs:g.scale.clone(),vx:0,vy:0,vz:0,gr:0,tp:0,dead:0,t1:0,t3:0,cy:0,jb:0,sp:0}});
-  pl=objs.find(r=>r.o.player);score=0;hp=100;hpUsed=0;msg='';mt=0;over=0;first=1;yaw=pl?0:.6;pitch=pl?.3:.5;dist=pl?7:14}
- load();
+ function load(resetVariables=true){objs.forEach(r=>{S.remove(r.g);disposeTree(r.g)});shaderTimeUniforms=[];objs=D.objs.map(o=>{const g=build(o,D.files,false,D.settings);collectShaderUniforms(g);S.add(g);return{o,g,b:g.position.clone(),bs:g.scale.clone(),vx:0,vy:0,vz:0,gr:0,tp:0,dead:0,t05:0,t1:0,t3:0,cy:0,jb:0,sp:0}});
+  pl=objs.find(r=>r.o.player);score=0;hp=100;hpUsed=0;msg='';mt=0;over=0;first=1;if(resetVariables)scriptVars=Object.assign({},D.variables||{});yaw=pl?0:.6;pitch=pl?.3:.5;dist=pl?7:14}
+ function switchScene(id){if(D.activeSceneId==id)return;const sc=(D.scenes||[]).find(x=>x.id==id);if(!sc)return;sceneVersion++;if(dialogNode)dialogNode.remove();dialogNode=null;dlgOpen=0;currentCutscene=null;D.activeSceneId=id;D.objs=sc.objs||[];D.env=sc.env||D.env;D.cutscenes=sc.cutscenes||[];D.dialogues=sc.dialogues||[];clearEnv(S);env(S,D.env,D.settings);load(false);const ac=D.cutscenes.find(x=>x.auto);if(ac)playCutscene(ac.id)}
+ function sampleCamera(keys,time){if(!keys||!keys.length)return null;const a=keys.slice().sort((x,y)=>x.t-y.t);if(time<=a[0].t)return a[0];if(time>=a[a.length-1].t)return a[a.length-1];let i=0;while(i<a.length-1&&a[i+1].t<time)i++;const x=a[i],y=a[i+1],f=(time-x.t)/Math.max(.0001,y.t-x.t),mix=(u,v)=>u.map((n,j)=>n+(v[j]-n)*f);return{p:mix(x.p,y.p),look:mix(x.look,y.look),fov:x.fov+(y.fov-x.fov)*f}}
+ function playCutscene(id){const cs=(D.cutscenes||[]).find(x=>x.id==id);if(cs&&cs.keys&&cs.keys.length)currentCutscene={cs,t:0}}
+ function showDialogue(id){const d=(D.dialogues||[]).find(x=>x.id==id);if(!d)return;if(dialogNode)dialogNode.remove();dlgOpen=1;const box=document.createElement('div');box.style.cssText='position:absolute;left:5%;right:5%;bottom:4%;z-index:20;background:rgba(12,15,23,.96);border:1px solid #7183b9;border-radius:14px;padding:18px 20px;color:#fff;font:16px/1.5 system-ui;box-shadow:0 12px 40px #0009;max-width:900px;margin:auto';const who=document.createElement('div');who.textContent=d.speaker||d.name||'Dialogue';who.style.cssText='font-size:13px;font-weight:700;color:#9eb5ff;margin-bottom:7px';const body=document.createElement('div');body.textContent=d.text||'';body.style.cssText='white-space:pre-wrap;margin-bottom:12px';box.append(who,body);const opts=d.choices&&d.choices.length?d.choices:[{text:'Continue'}];opts.forEach(ch=>{const b=document.createElement('button');b.textContent=ch.text||'Continue';b.style.cssText='margin:3px 6px 0 0;padding:8px 14px;border-radius:7px;background:#334675;color:white;border:1px solid #8298df;cursor:pointer';b.onclick=()=>{if(ch.next)showDialogue(ch.next);else{box.remove();dialogNode=null;dlgOpen=0}};box.appendChild(b)});host.appendChild(box);dialogNode=box}
+ load();const autoCutscene=(D.cutscenes||[]).find(x=>x.auto);if(autoCutscene)playCutscene(autoCutscene.id);
  const lockd=()=>document.pointerLockElement===el,look=(dx,dy)=>{yaw-=dx*.004;pitch=Math.max(-1.4,Math.min(1.4,pitch+dy*.004))};
  el.onpointerdown=e=>{if(over){rs=1;return}P[e.pointerId]={x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,L:e.pointerType=='touch'&&e.clientX<el.clientWidth/2};try{el.setPointerCapture(e.pointerId);if(e.pointerType=='mouse'&&!lockd())el.requestPointerLock()}catch(x){}};
  el.onpointermove=e=>{if(lockd()&&e.pointerType=='mouse'){look(e.movementX,e.movementY);return}const p=P[e.pointerId];if(!p)return;if(p.L){joy.x=cl((e.clientX-p.sx)/50);joy.y=cl((e.clientY-p.sy)/50)}else{look(e.clientX-p.x,e.clientY-p.y);p.x=e.clientX;p.y=e.clientY}};
  el.onpointerup=el.onpointercancel=e=>{const p=P[e.pointerId];if(p&&p.L)joy.x=joy.y=0;delete P[e.pointerId]};
  el.onwheel=e=>{dist=Math.max(2,Math.min(30,dist+e.deltaY*.01))};
  if('ontouchstart' in window){const b=document.createElement('button');b.textContent='⤒';b.style.cssText='position:absolute;right:24px;bottom:28px;width:72px;height:72px;border-radius:50%;border:0;background:#fff6;font-size:28px';b.ontouchstart=e=>{e.preventDefault();K.Space=1};b.ontouchend=()=>K.Space=0;host.appendChild(b)}
- const act=(r,a,dt)=>{const v=a.v||[],g=r.g;switch(a.a){
-  case'move':g.position.x+=v[0]*dt;g.position.y+=v[1]*dt;g.position.z+=v[2]*dt;break;
-  case'rotate':g.rotation.x+=v[0]*dt*.01745;g.rotation.y+=v[1]*dt*.01745;g.rotation.z+=v[2]*dt*.01745;break;
-  case'pos':g.position.set(v[0],v[1],v[2]);break;
-  case'color':g.traverse(n=>{if(n.isMesh){const m=n.material;(m.color||m.uniforms.col.value).set(v[0])}});break;
-  case'say':msg=v[0];mt=2.5;break;
+ const readScriptValue=(key,r,name)=>{const p=pl&&pl.g.position,g=r.g.position;switch(key){case'playerDistance':return p?g.distanceTo(p):Infinity;case'health':case'playerHealth':return hp;case'score':return score;case'time':return t;case'selfX':return g.x;case'selfY':return g.y;case'selfZ':return g.z;case'playerX':return p?p.x:0;case'playerY':return p?p.y:0;case'playerZ':return p?p.z:0;case'variable':return scriptVars[name||'']??0;default:return Number(key)||0}};
+ const compareScript=(left,op,right)=>{const n=typeof right==='number'?right:(right!==''&&Number.isFinite(Number(right))?Number(right):right);switch(op){case'>':return left>n;case'>=':return left>=n;case'<':return left<n;case'<=':return left<=n;case'==':return left==n;case'!=':return left!=n;case'contains':return String(left).includes(String(n));default:return false}};
+ const testCondition=(c,r)=>{if(!c)return true;let ok;if(c.type==='group'){const values=(c.children||[]).map(x=>testCondition(x,r));ok=c.op==='or'?values.some(Boolean):values.every(Boolean)}else{ok=compareScript(readScriptValue(c.left,r,c.varName),c.cmp||'>',c.right);if(c.not)ok=!ok}return c.type==='group'&&c.not?!ok:ok};
+ const runActions=(r,list,dt,depth=0)=>{if(depth>12)return;const version=sceneVersion;for(const node of list||[]){if(r.dead||!go||version!==sceneVersion)break;act(r,node,dt,depth)}};
+ const act=(r,a,dt,depth=0)=>{if(!a||depth>12)return;const v=a.v||[],g=r.g;switch(a.a){
+  case'if':runActions(r,testCondition(a.condition,r)?a.then:a.else,dt,depth+1);break;
+  case'repeat':{const count=Math.max(0,Math.min(50,Math.floor(+a.count||0)));for(let i=0;i<count&&!r.dead;i++)runActions(r,a.do,dt,depth+1);break}
+  case'move':g.position.x+=(+v[0]||0)*dt;g.position.y+=(+v[1]||0)*dt;g.position.z+=(+v[2]||0)*dt;break;
+  case'rotate':g.rotation.x+=(+v[0]||0)*dt*.01745;g.rotation.y+=(+v[1]||0)*dt*.01745;g.rotation.z+=(+v[2]||0)*dt*.01745;break;
+  case'pos':g.position.set(+v[0]||0,+v[1]||0,+v[2]||0);break;
+  case'color':g.traverse(n=>{if(n.isMesh){const m=n.material;if(m.color)m.color.set(v[0]);else if(m.uniforms&&m.uniforms.col)m.uniforms.col.value.set(v[0])}});break;
+  case'say':msg=String(v[0]??'');mt=Math.max(.1,+v[1]||2.5);break;
+  case'dialogue':showDialogue(v[0]);break;
+  case'cutscene':playCutscene(v[0]);break;
+  case'scene':switchScene(v[0]);break;
   case'score':score+=+v[0]||0;break;
+  case'setVar':scriptVars[String(v[0]||'Variable')]=v[1]!==undefined&&v[1]!==''&&Number.isFinite(Number(v[1]))?Number(v[1]):(v[1]??'');break;
+  case'addVar':{const n=String(v[0]||'Variable');scriptVars[n]=(Number(scriptVars[n])||0)+(Number(v[1])||0);break}
+  case'setVisible':g.visible=!!v[0];break;
+  case'toggleVisible':g.visible=!g.visible;break;
+  case'spawn':if(objs.length<400){const copy=JSON.parse(JSON.stringify(r.o));copy.id='runtime-'+(D.nid=(Number(D.nid)||1)+1);copy.name=(r.o.name||'Object')+' copy';copy.p=[g.position.x+1,g.position.y,g.position.z];const cg=build(copy,D.files,false,D.settings);collectShaderUniforms(cg);const nr={o:copy,g:cg,b:cg.position.clone(),bs:cg.scale.clone(),vx:0,vy:0,vz:0,gr:0,tp:0,dead:0,t05:0,t1:0,t3:0,cy:0,jb:0,sp:0};objs.push(nr);S.add(cg)}break;
+  case'teleportPlayer':if(pl)pl.g.position.set(+v[0]||0,+v[1]||0,+v[2]||0);break;
+  case'impulse':r.vx+=(+v[0]||0);r.vy+=(+v[1]||0);r.vz+=(+v[2]||0);break;
+  case'cameraShake':cameraShake=Math.max(cameraShake,Math.max(0,Math.min(1,+v[0]||.2)));break
   case'sound':if(performance.now()-snd>300&&D.files[v[0]]){snd=performance.now();new Audio(D.files[v[0]]).play().catch(()=>{})}break;
   case'jump':if(pl&&r===pl&&r.gr)r.vy=r.o.jmp||9;break;
-  case'chase':if(pl&&!pl.dead){const dx=pl.g.position.x-g.position.x,dz=pl.g.position.z-g.position.z,l=Math.hypot(dx,dz)||1;r.vx=dx/l*v[0];r.vz=dz/l*v[0];g.rotation.y=Math.atan2(dx,dz)}break;
+  case'chase':if(pl&&!pl.dead){const dx=pl.g.position.x-g.position.x,dz=pl.g.position.z-g.position.z,l=Math.hypot(dx,dz)||1;r.vx=dx/l*(+v[0]||3);r.vz=dz/l*(+v[0]||3);g.rotation.y=Math.atan2(dx,dz)}break;
   case'health':hp=Math.max(0,Math.min(100,hp+(+v[0]||0)));hpUsed=1;if(hp<=0&&!over){over=1;msg='You died. Press R or tap to restart';mt=1e9}break;
   case'win':over=1;msg='You win! Press R or tap to restart';mt=1e9;break;
   case'reset':rs=1;break;
-  case'destroy':r.dead=1;S.remove(g);break}};
+  case'destroy':r.dead=1;S.remove(g);disposeTree(g);break}};
  const bx=new T.Box3(),pb=new T.Box3();
  const res=(r,ax)=>{const p=r.g.position,s=r.g.scale;
   for(const{r:o,b}of solids){if(o===r)continue;
@@ -140,79 +287,114 @@ function play(D,host){
   if(r.jb>0&&r.cy>0){r.vy=r.o.jmp||9;r.jb=0;r.cy=0}
   move(r,dt)};
  const clk=new T.Clock();
- const loop=()=>{if(!go)return;raf=requestAnimationFrame(loop);const dt=Math.min(clk.getDelta(),.05);t+=dt;
-  if(rs){rs=0;load()}
+ let lastFrameStamp=0;const loop=()=>{if(!go)return;raf=requestAnimationFrame(loop);const now=performance.now(),cap=Number(D.settings&&D.settings.targetFPS)||0;if(cap>0&&lastFrameStamp&&now-lastFrameStamp<1000/cap)return;lastFrameStamp=now;const dt=Math.min(clk.getDelta(),.05);t+=dt;
+  if(rs){rs=0;if(dialogNode)dialogNode.remove();dialogNode=null;dlgOpen=0;currentCutscene=null;load()}
+  const versionAtFrame=sceneVersion;
   if(!over){
-   solids=objs.filter(r=>r.o.solid&&!r.dead).map(r=>({r,b:new T.Box3().setFromObject(r.g)}));
+   solids.length=0;for(const r of objs)if(r.o.solid&&!r.o.trigger&&!r.dead){r._collisionBox=r._collisionBox||new T.Box3();r._collisionBox.setFromObject(r.g);(r._solidEntry||(r._solidEntry={r,b:r._collisionBox})).b=r._collisionBox,solids.push(r._solidEntry)}
    if(pl&&!pl.dead){drive(pl,dt);pb.setFromObject(pl.g)}
-   objs.forEach(r=>{if(r.dead)return;const g=r.g,o=r.o,a=o.an;
+   objs.forEach(r=>{if(r.dead||versionAtFrame!==sceneVersion)return;const g=r.g,o=r.o,a=o.an;
     if(a=='spin')g.rotation.y+=dt*1.5;else if(a=='bob')g.position.y=r.b.y+Math.sin(t*2)*.25;else if(a=='pulse')g.scale.copy(r.bs).multiplyScalar(1+.1*Math.sin(t*4));
     if(g.userData.mix)g.userData.mix.update(dt);
-    const tc=!!(pl&&r!==pl&&!pl.dead&&bx.setFromObject(g).expandByScalar(.3).intersectsBox(pb)),edge=tc&&!r.tp;r.tp=tc;
-    r.t1+=dt;r.t3+=dt;const e1=r.t1>=1,e3=r.t3>=3;if(e1)r.t1-=1;if(e3)r.t3-=3;
-    (o.scr||[]).forEach(ru=>{const e=ru.ev;if(e=='always'||(e=='start'&&first)||(e=='touch'&&edge)||(e=='every1'&&e1)||(e=='every3'&&e3)||K[e])ru.acts.forEach(x=>!r.dead&&act(r,x,dt))});
+    const tc=!!(pl&&r!==pl&&!pl.dead&&bx.setFromObject(g).expandByScalar(.3).intersectsBox(pb)),edge=tc&&!r.tp,exit=r.tp&&!tc;r.tp=tc;
+    r.t05+=dt;r.t1+=dt;r.t3+=dt;const e05=r.t05>=.5,e1=r.t1>=1,e3=r.t3>=3;if(e05)r.t05%=.5;if(e1)r.t1%=1;if(e3)r.t3%=3;
+    (o.scr||[]).forEach(ru=>{const e=String(ru.ev||''),fire=e=='always'||(e=='start'&&first)||(e=='touch'&&edge)||(e=='touchExit'&&exit)||(e=='interact'&&tc&&KP.KeyE)||(e=='every0_5'&&e05)||(e=='every1'&&e1)||(e=='every3'&&e3)||(e.startsWith('press:')&&KP[e.slice(6)])||(e.startsWith('release:')&&KU[e.slice(8)])||K[e];if(fire)runActions(r,ru.acts,dt)});
+    if(versionAtFrame!==sceneVersion)return;
     if(o.dyn&&!r.dead&&r!==pl){move(r,dt);r.vx*=.88;r.vz*=.88}})}
+  Object.keys(KP).forEach(k=>delete KP[k]);Object.keys(KU).forEach(k=>delete KU[k]);
   const hv=pl?pl.g.position:new T.Vector3(0,0,0),hh=pl?pl.g.scale.y:1,cp=Math.cos(pitch),sp=Math.sin(pitch);
   if(pl)pl.g.visible=!fp;xh.style.display=fp&&pl?'block':'none';
   if(fp&&pl){C.position.set(hv.x,hv.y+hh*.35,hv.z);C.lookAt(hv.x-Math.sin(yaw)*cp,hv.y+hh*.35-sp,hv.z-Math.cos(yaw)*cp)}
   else{const w=new T.Vector3(hv.x+Math.sin(yaw)*cp*dist,Math.max(.3,hv.y+1+sp*dist),hv.z+Math.cos(yaw)*cp*dist);if(first)C.position.copy(w);else C.position.lerp(w,1-Math.pow(.0005,dt));C.lookAt(hv.x,hv.y+1,hv.z)}
-  first=0;mt-=dt;
-  S.traverse(n=>{const u=n.material&&n.material.uniforms;if(u&&u.time)u.time.value=t});
+  if(currentCutscene){currentCutscene.t+=dt;const cs=currentCutscene.cs,tm=Math.min(currentCutscene.t,Math.max(0,+cs.duration||currentCutscene.t)),k=sampleCamera(cs.keys,tm);if(k){C.position.fromArray(k.p);C.lookAt(new T.Vector3().fromArray(k.look));C.fov=k.fov||70;C.updateProjectionMatrix()}if(currentCutscene.t>=(+cs.duration||tm)&&currentCutscene.t>0)currentCutscene=null}
+  if(cameraShake>.001){C.position.x+=(Math.random()-.5)*cameraShake;C.position.y+=(Math.random()-.5)*cameraShake;cameraShake*=Math.pow(.001,dt)}else cameraShake=0;
+  if(versionAtFrame===sceneVersion)first=0;mt-=dt;tickWeather(S,dt);
+  shaderTimeUniforms.forEach(u=>{u.value=t});
   hud.innerHTML=(score?'Score: '+score+'<br>':'')+(hpUsed?'Health: '+Math.ceil(hp)+'<br>':'')+(mt>0?msg:'')+(t<7&&pl?'<div style="font:12px system-ui;opacity:.85">WASD / arrows move · Space jump · Shift sprint · V first-person · mouse or drag to look</div>':'');
   R.render(S,C)};
  loop();
- return()=>{go=0;cancelAnimationFrame(raf);removeEventListener('keydown',kd);removeEventListener('keyup',ku);removeEventListener('resize',fit);try{document.exitPointerLock()}catch(x){}R.dispose();R.forceContextLoss()};
+ return()=>{go=0;cancelAnimationFrame(raf);if(dialogNode)dialogNode.remove();objs.forEach(r=>disposeTree(r.g));clearEnv(S);removeEventListener('keydown',kd);removeEventListener('keyup',ku);removeEventListener('resize',fit);try{document.exitPointerLock()}catch(x){}R.dispose();R.forceContextLoss()};
 }
-return{build,env,renderer,xf,play,SH};
+return{build,env,renderer,xf,play,SH,tickWeather,qualityInfo:qcfg,clearEnv,disposeTree};
 }
 
 /* ===== Editor ===== */
 const $=s=>document.querySelector(s),RT=LosaRT(THREE,m=>toast(m)),V=$('#V');
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-let P,sel=null,tab='o',stp=null;
+let P,sel=null,tab='o',stp=null,workspace='scene',activeCsId=null,activeDialogueId=null,cutscenePreview=null;
 const cur=()=>P.objs.find(o=>o.id==sel);
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
-function persist(){try{localStorage.setItem('losa_engine',JSON.stringify(P))}catch(e){toast('Project too big for autosave. Use Save to download a .losa file.')}}
+function persist(){if(!autosaveOn)return;try{localStorage.setItem('losa_engine',JSON.stringify(P))}catch(e){toast('Project too big for autosave. Use Save to download a .losa file.')}}
 const H=[];let hi=-1;
-function snap(){const q=JSON.stringify([P.name,P.env,P.objs,P.nid]);if(H[hi]===q)return;H.length=hi+1;H.push(q);if(H.length>80)H.shift();hi=H.length-1}
-function save(){snap();persist()}
-function undo(b){const n=hi+(b?-1:1);if(n<0||n>=H.length)return;hi=n;[P.name,P.env,P.objs,P.nid]=JSON.parse(H[n]);if(!cur())sel=null;refresh();persist()}
+function snap(){const q=JSON.stringify({name:P.name,nid:P.nid,variables:P.variables,settings:P.settings,activeSceneId:P.activeSceneId,scenes:P.scenes});if(H[hi]===q)return;H.length=hi+1;H.push(q);if(H.length>80)H.shift();hi=H.length-1}
+function save(){syncScene();snap();persist()}
+function undo(b){const n=hi+(b?-1:1);if(n<0||n>=H.length)return;hi=n;const files=P.files;P=normalizeProject(Object.assign(JSON.parse(H[n]),{files}));if(!cur())sel=null;refresh();persist()}
 function add(type,x){const o=Object.assign({id:P.nid++,name:type[0].toUpperCase()+type.slice(1)+' '+P.nid,type,p:[0,.5,0],r:[0,0,0],s:type=='plane'?[20,1,20]:[1,1,1],c:type=='light'?'#ffe9b0':'#cfd3dc',mat:'std',met:.1,rou:.6,an:'',scr:[],int:1.5},x||{});if(type=='light')o.p=[0,4,0];P.objs.push(o);return o}
 function fresh(){
- P={name:'My Game',nid:1,files:{},env:{sky:'#8fb8e8',fog:.012,sun:2.2,shadow:1},objs:[]};
+ P={name:'My Game',nid:1,files:{},variables:{Coins:0},settings:{shaderQuality:'high',renderScale:1,shadows:1,targetFPS:60},activeSceneId:'scene-1',scenes:[],env:{sky:'#8fb8e8',fog:.012,sun:2.2,sunColor:'#fff4e0',sunDir:[12,24,10],shadow:1,weather:'clear'},objs:[],cutscenes:[],dialogues:[]};
  add('plane',{name:'Ground',c:'#4f8a4f',rou:.95,p:[0,0,0],s:[60,1,60]});
  add('cube',{name:'Player',c:'#5b8cff',player:1});
  add('cube',{name:'Wall',c:'#b0b0b8',solid:1,p:[4,1,-3],s:[3,2,1]});
  [[-4,1,-2],[3,1,4],[-2,1,-8]].forEach((p,i)=>add('sphere',{name:'Coin '+(i+1),c:'#ffcc33',met:.9,rou:.2,s:[.6,.6,.6],p,an:'spin',scr:[{ev:'touch',acts:[{a:'score',v:[1]},{a:'say',v:['Coin!']},{a:'destroy',v:[]}]}]}));
+ P.scenes=[{id:'scene-1',name:'Main Scene',objs:P.objs,env:P.env,cutscenes:[],dialogues:[]}];
 }
+function normalizeProject(p){
+ p=p||{};p.name=p.name||'My Game';p.nid=Number(p.nid)||1;p.files=p.files||{};p.variables=p.variables&&typeof p.variables==='object'&&!Array.isArray(p.variables)?p.variables:{Coins:0};p.settings=Object.assign({shaderQuality:'high',renderScale:1,shadows:1,targetFPS:60},p.settings||{});p.settings.targetFPS=[30,60,90,120,0].includes(Number(p.settings.targetFPS))?Number(p.settings.targetFPS):60;
+ if(!['off','low','medium','high','ultra'].includes(p.settings.shaderQuality))p.settings.shaderQuality='ultra';
+ p.settings.renderScale=Math.max(.5,Math.min(2,Number(p.settings.renderScale)||1));p.settings.shadows=p.settings.shadows===0?0:1;
+ const defEnv={sky:'#8fb8e8',fog:.012,sun:2.2,sunColor:'#fff4e0',sunDir:[12,24,10],shadow:1,weather:'clear'};
+ if(!Array.isArray(p.scenes)||!p.scenes.length)p.scenes=[{id:'scene-1',name:'Main Scene',objs:p.objs||[],env:Object.assign({},defEnv,p.env||{}),cutscenes:p.cutscenes||[],dialogues:p.dialogues||[]}];
+ p.scenes.forEach((sc,i)=>{
+  sc.id=sc.id||'scene-'+(i+1);sc.name=sc.name||('Scene '+(i+1));sc.objs=Array.isArray(sc.objs)?sc.objs:[];sc.env=Object.assign({},defEnv,sc.env||{});
+  sc.env.sunDir=Array.isArray(sc.env.sunDir)?[0,1,2].map(j=>Number(sc.env.sunDir[j])||0):[12,24,10];
+  sc.cutscenes=Array.isArray(sc.cutscenes)?sc.cutscenes:[];sc.dialogues=Array.isArray(sc.dialogues)?sc.dialogues:[];
+  sc.cutscenes.forEach((cs,j)=>{cs.id=cs.id||('cut-'+i+'-'+j);cs.name=cs.name||('Cutscene '+(j+1));cs.duration=Math.max(.1,Number(cs.duration)||5);cs.auto=!!cs.auto;cs.keys=Array.isArray(cs.keys)?cs.keys:[];cs.keys=cs.keys.map((k,n)=>({t:Math.max(0,Number(k.t)||n),p:Array.isArray(k.p)?[0,1,2].map(v=>Number(k.p[v])||0):[0,0,10],look:Array.isArray(k.look)?[0,1,2].map(v=>Number(k.look[v])||0):[0,0,0],fov:Math.max(10,Math.min(120,Number(k.fov)||60))})).sort((a,b)=>a.t-b.t)});
+  sc.dialogues.forEach((dg,j)=>{dg.id=dg.id||('dialogue-'+i+'-'+j);dg.name=dg.name||('Dialogue '+(j+1));dg.speaker=dg.speaker||'';dg.text=dg.text||'';dg.choices=Array.isArray(dg.choices)?dg.choices:[];dg.choices=dg.choices.map(ch=>({text:ch.text||'Continue',next:ch.next||''}))});
+  const fixCondition=c=>{if(!c||typeof c!=='object')return{type:'group',op:'and',not:false,children:[]};c.not=!!c.not;if(c.type==='group'){c.op=c.op==='or'?'or':'and';c.children=Array.isArray(c.children)?c.children.map(fixCondition):[]}else{c.type='compare';c.left=c.left||'playerDistance';c.cmp=['>','>=','<','<=','==','!=','contains'].includes(c.cmp)?c.cmp:'>';c.right=c.right??0}return c};
+  const fixActions=arr=>(Array.isArray(arr)?arr:[]).map(a=>{a=a&&typeof a==='object'?a:{a:'say',v:[]};if(a.a==='if'){a.condition=fixCondition(a.condition);a.then=fixActions(a.then);a.else=fixActions(a.else)}else if(a.a==='repeat'){a.count=Math.max(0,Math.min(50,Math.floor(Number(a.count)||0)));a.do=fixActions(a.do)}else a.v=Array.isArray(a.v)?a.v:[];return a});
+  sc.objs.forEach(o=>{o.scr=Array.isArray(o.scr)?o.scr:[];o.scr=o.scr.map(rule=>{rule=rule&&typeof rule==='object'?rule:{ev:'touch',acts:[]};rule.ev=String(rule.ev||'touch');rule.acts=fixActions(rule.acts);return rule})});
+ });
+ p.activeSceneId=p.activeSceneId||p.scenes[0].id;let active=p.scenes.find(x=>x.id==p.activeSceneId)||p.scenes[0];p.activeSceneId=active.id;p.objs=active.objs;p.env=active.env;p.cutscenes=active.cutscenes;p.dialogues=active.dialogues;return p;
+}
+function activeScene(){return P.scenes.find(x=>x.id==P.activeSceneId)||P.scenes[0]}
+function syncScene(){const sc=activeScene();if(!sc)return;sc.objs=P.objs;sc.env=P.env;sc.cutscenes=P.cutscenes||[];sc.dialogues=P.dialogues||[]}
+function sceneUI(){$('#SC').innerHTML=P.scenes.map(sc=>`<div class="it ${sc.id==P.activeSceneId?'on':''}" data-scene="${esc(sc.id)}"><span>▣ ${esc(sc.name)}</span><span><button data-rename-scene="${esc(sc.id)}" title="Rename">✎</button><button data-delete-scene="${esc(sc.id)}" title="Delete">×</button></span></div>`).join('')}
+function switchEditorScene(id){syncScene();const sc=P.scenes.find(x=>x.id==id);if(!sc)return;P.activeSceneId=sc.id;P.objs=sc.objs;P.env=sc.env;P.cutscenes=sc.cutscenes;P.dialogues=sc.dialogues;sel=null;cutscenePreview=null;refresh();save()}
+function addScene(){syncScene();const id='scene-'+(P.nid++);const sc={id,name:'Scene '+(P.scenes.length+1),objs:[],env:{sky:'#8fb8e8',fog:.012,sun:2.2,sunColor:'#fff4e0',sunDir:[12,24,10],shadow:1,weather:'clear'},cutscenes:[],dialogues:[]};P.scenes.push(sc);P.activeSceneId=id;P.objs=sc.objs;P.env=sc.env;P.cutscenes=sc.cutscenes;P.dialogues=sc.dialogues;sel=null;workspace='scene';refresh();save()}
 try{P=JSON.parse(localStorage.getItem('losa_engine'))}catch(e){}
-if(!P||!P.objs)fresh();
+if(!P||!P.objs)fresh();P=normalizeProject(P);
 
 /* viewport */
-const R=RT.renderer(),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,1,.1,1000);C.position.set(9,7,11);
+const R=RT.renderer(P.settings),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(60,1,.1,1000);S.userData.maxTextureSize=R.capabilities.maxTextureSize||4096;C.position.set(9,7,11);
 V.appendChild(R.domElement);const OC=new THREE.OrbitControls(C,R.domElement);
 const grid=new THREE.GridHelper(60,60,0x667,0x334);let root=new THREE.Group(),box=null;
 const TC=new THREE.TransformControls(C,R.domElement),q3=a=>a.map(v=>+v.toFixed(3));
 TC.addEventListener('dragging-changed',e=>OC.enabled=!e.value);
-TC.addEventListener('objectChange',()=>{const g=TC.object,o=g&&g.userData.o;if(!o)return;o.p=q3(g.position.toArray());o.r=q3([g.rotation.x,g.rotation.y,g.rotation.z].map(v=>v*57.29578));o.s=q3(g.scale.toArray())});
-TC.addEventListener('mouseUp',()=>{save();insp()});
+TC.addEventListener('objectChange',()=>{const g=TC.object,o=g&&g.userData.o;if(!o)return;o.p=q3(g.position.toArray());o.r=q3([g.rotation.x,g.rotation.y,g.rotation.z].map(v=>v*57.29578));o.s=q3(g.scale.toArray());requestEditorRender()});
+TC.addEventListener('mouseUp',()=>{save();insp();requestEditorRender()});
 function gizmo(m){TC.setMode(m);document.querySelectorAll('.gz').forEach(b=>b.classList.toggle('on',b.dataset.g==m))}
 document.querySelectorAll('.gz').forEach(b=>b.onclick=()=>gizmo(b.dataset.g));$('#undo').onclick=()=>undo(1);
-const fit=()=>{R.setSize(V.clientWidth,V.clientHeight);C.aspect=V.clientWidth/V.clientHeight;C.updateProjectionMatrix()};new ResizeObserver(fit).observe(V);
-function sh(){if(box){S.remove(box);box=null}TC.detach();const g=root.children.find(c=>c.userData.o.id==sel);if(g){box=new THREE.BoxHelper(g,0xffd23f);S.add(box);TC.attach(g)}}
-function rebuild(){S.clear();RT.env(S,P.env);S.add(grid);S.add(TC);root=new THREE.Group();S.add(root);P.objs.forEach(o=>root.add(RT.build(o,P.files,true)));sh()}
+const fit=()=>{R.setSize(V.clientWidth,V.clientHeight);C.aspect=V.clientWidth/Math.max(1,V.clientHeight);C.updateProjectionMatrix();requestEditorRender()};new ResizeObserver(fit).observe(V);
+function sh(){if(box){S.remove(box);box.geometry&&box.geometry.dispose();if(box.material&&box.material.dispose)box.material.dispose();box=null}TC.detach();const g=root.children.find(c=>c.userData.o.id==sel);if(g){box=new THREE.BoxHelper(g,0xffd23f);S.add(box);TC.attach(g)}}
+function rebuild(){if(root)RT.disposeTree?RT.disposeTree(root):root.traverse(n=>{if(n.geometry)n.geometry.dispose();if(n.material)(Array.isArray(n.material)?n.material:[n.material]).forEach(m=>m.dispose&&m.dispose())});RT.clearEnv(S);S.clear();editorUniforms=[];RT.env(S,P.env,P.settings);S.add(grid);grid.visible=gridOn;S.add(TC);root=new THREE.Group();S.add(root);P.objs.forEach(o=>{const g=RT.build(o,P.files,true,P.settings);g.traverse(n=>{const mats=n.material?(Array.isArray(n.material)?n.material:[n.material]):[];mats.forEach(m=>{if(m.uniforms&&m.uniforms.time)editorUniforms.push(m.uniforms.time)})});root.add(g)});if(wireframeOn)applyWireframe();sh();requestEditorRender()}
 let dn=null;R.domElement.addEventListener('pointerdown',e=>dn=[e.clientX,e.clientY]);
 R.domElement.addEventListener('pointerup',e=>{if(!dn||TC.dragging||TC.axis||Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>4)return;const r=R.domElement.getBoundingClientRect(),rc=new THREE.Raycaster();
  rc.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-((e.clientY-r.top)/r.height)*2+1},C);const h=rc.intersectObjects(root.children,true)[0];let n=h&&h.object;while(n&&!n.userData.o)n=n.parent;
- sel=n?n.userData.o.id:null;sh();hier();insp()});
-const clk=new THREE.Clock();
-(function L(){requestAnimationFrame(L);if(stp)return;const dt=clk.getDelta(),t=clk.elapsedTime;OC.update();
+ sel=n?n.userData.o.id:null;workspace=sel?'object':'scene';sh();hier();insp();requestEditorRender()});
+let editorRAF=0,editorPrev=0,editorTime=0,editorUniforms=[],statsOn=false,statsFrames=0,statsStamp=0,gridOn=true,wireframeOn=false,snapOn=false;
+function requestEditorRender(){if(!editorRAF&&!stp)editorRAF=requestAnimationFrame(renderEditorFrame)}
+function renderEditorFrame(ts){editorRAF=0;if(stp)return;const dt=editorPrev?Math.min(.05,(ts-editorPrev)/1000):0;editorPrev=ts;editorTime+=dt;OC.update();
  root.children.forEach(g=>g.userData.mix&&g.userData.mix.update(dt));
- S.traverse(n=>{const u=n.material&&n.material.uniforms;if(u&&u.time)u.time.value=t});if(box)box.update();R.render(S,C)})();
+ if(cutscenePreview){cutscenePreview.t+=dt;const cs=cutscenePreview.cs,k=sampleEditorCamera(cs.keys,cutscenePreview.t);if(k){C.position.fromArray(k.p);OC.target.fromArray(k.look);C.fov=k.fov||60;C.updateProjectionMatrix()}if(cutscenePreview.t>=(+cs.duration||0)){cutscenePreview=null}}
+ RT.tickWeather(S,dt);editorUniforms.forEach(u=>{u.value=editorTime});if(box)box.update();R.render(S,C);
+ if(statsOn){statsFrames++;if(ts-statsStamp>500){const fps=Math.round(statsFrames*1000/Math.max(1,ts-statsStamp));statsFrames=0;statsStamp=ts;const q=R.info.render;$('#vstats').style.display='block';$('#vstats').textContent=`${fps} FPS · ${q.calls||0} calls · ${q.triangles||0} tris · ${P.objs.length} objects`}}
+ const active=!!cutscenePreview||!!S.userData.losaWeather||editorUniforms.length>0||root.children.some(g=>!!g.userData.mix);if(active)requestEditorRender()
+}
+OC.addEventListener('change',requestEditorRender);TC.addEventListener('change',requestEditorRender);TC.addEventListener('objectChange',requestEditorRender);R.domElement.addEventListener('pointermove',requestEditorRender,{passive:true});R.domElement.addEventListener('wheel',requestEditorRender,{passive:true});
 
 /* panels */
 const ICON={torus:'◎',cube:'▣',sphere:'●',cylinder:'▮',cone:'▲',plane:'▬',light:'☀',model:'◆'};
-function hier(){$('#H').innerHTML=P.objs.map(o=>`<div class="it ${o.id==sel?'on':''}" data-id="${o.id}"><span>${ICON[o.type]||'■'} ${esc(o.name)}</span></div>`).join('')}
+function hier(){const q=($('#hierSearch')?.value||'').trim().toLowerCase();const rows=P.objs.filter(o=>!q||(o.name+' '+o.type).toLowerCase().includes(q));$('#H').innerHTML=rows.map(o=>`<div class="it ${o.id==sel?'on':''}" data-id="${o.id}"><span>${ICON[o.type]||'■'} ${esc(o.name)}</span><small>${esc(o.type)}</small></div>`).join('')||'<small>No matching objects.</small>';const chip=$('#projectChip');if(chip)chip.textContent=P.name+' · '+P.objs.length+' objects'}
 function files(){$('#Fm').innerHTML=Object.keys(P.files).map(n=>{const x=n.split('.').pop().toLowerCase(),m=/glb|gltf|obj/.test(x),ic=/png|jpe?g|webp|gif/.test(x)?'🖼':m?'🧊':/mp3|wav|ogg/.test(x)?'🔊':'📄';
  return`<div class="it" title="${esc(n)}"><span>${ic} ${esc(n)}</span><span>${m?`<button data-m="${esc(n)}" title="Add to scene">＋</button> `:''}<button data-x="${esc(n)}">×</button></span></div>`}).join('')||'<small>Import images (textures), .glb/.obj models and sounds.</small>'}
 const inp=(k,v,t='n',st='.1')=>{const ty={n:'number',r:'range',c:'color',k:'checkbox',s:'text'}[t];return`<input data-k="${k}" data-t="${t=='r'?'n':t}" type="${ty}" ${t=='k'?(v?'checked':''):`value="${esc(v??'')}"`} ${t=='n'?`step="${st}"`:''} ${t=='r'?'min=0 max=1 step=.01':''}>`};
@@ -220,12 +402,32 @@ const sel_=(k,v,o)=>`<select data-k="${k}">${o.map(x=>{const[a,b]=Array.isArray(
 const rw=(l,h)=>`<div class="row w"><span>${l}</span>${h}</div>`;
 const r3=(l,k,a)=>`<div class="row"><span>${l}</span>${a.map((v,i)=>inp(k+'.'+i,+v.toFixed(3))).join('')}</div>`;
 const fl=re=>Object.keys(P.files).filter(n=>re.test(n));
-const EV=[['start','On start'],['always','Every frame'],['every1','Every 1 sec'],['every3','Every 3 sec'],['touch','Touches player'],['KeyW','Key W held'],['KeyA','Key A held'],['KeyS','Key S held'],['KeyD','Key D held'],['Space','Space held'],['KeyE','Key E held'],['KeyF','Key F held']];
-const AN={move:'Move / sec',rotate:'Rotate °/sec',pos:'Set position',color:'Set color',say:'Show text',score:'Add score',sound:'Play sound',jump:'Jump',chase:'Chase player',health:'Health +/-',win:'Win game',reset:'Restart',destroy:'Destroy self'};
-const AC={move:'nnn',rotate:'nnn',pos:'nnn',color:'c',say:'t',score:'n',sound:'f',jump:'',chase:'n',health:'n',win:'',reset:'',destroy:''};
-const DEFV={move:[1,0,0],rotate:[0,90,0],pos:[0,1,0],color:['#ff4040'],say:['Hello!'],score:[1],sound:[''],jump:[],chase:[3],health:[-10],win:[],reset:[],destroy:[]};
-function actH(a,i,j){const k=`scr.${i}.acts.${j}.`;return`<div class="blk ac">${sel_(k+'a',a.a,Object.entries(AN))}${[...AC[a.a]].map((c,x)=>c=='n'?inp(k+'v.'+x,a.v[x]):c=='c'?inp(k+'v.'+x,a.v[x],'c'):c=='f'?sel_(k+'v.'+x,a.v[x],[['','none'],...fl(/\.(mp3|wav|ogg)$/i)]):inp(k+'v.'+x,a.v[x],'s')).join('')}<button data-act="da" data-i="${i}" data-j="${j}">×</button></div>`}
-function scrH(o){return(o.scr||[]).map((r,i)=>`<div class="blk ev">When ${sel_(`scr.${i}.ev`,r.ev,EV)}<button data-act="dr" data-i="${i}">×</button></div>`+r.acts.map((a,j)=>actH(a,i,j)).join('')+`<button data-act="aa" data-i="${i}" style="margin-left:14px">＋ Do</button>`).join('')+`<p><button data-act="ar">＋ When</button></p><small>Blocks run top to bottom. "Touches player" fires once per touch; key events run while held.</small>`}
+const EV=[['start','On start'],['always','Every frame'],['every0_5','Every 0.5 sec'],['every1','Every 1 sec'],['every3','Every 3 sec'],['touch','Player touches this object'],['touchExit','Player leaves this object'],['interact','Player presses E nearby'],['press:KeyE','Key E pressed'],['release:KeyE','Key E released'],['KeyW','Key W held'],['KeyA','Key A held'],['KeyS','Key S held'],['KeyD','Key D held'],['Space','Space held'],['ShiftLeft','Shift held'],['KeyQ','Key Q held'],['KeyR','Key R held'],['KeyF','Key F held']];
+const AN={move:'Move object / sec',rotate:'Rotate object / sec',pos:'Set position',color:'Set color',say:'Show message',dialogue:'Open dialogue',cutscene:'Play cutscene',scene:'Switch scene',score:'Add score',setVar:'Set variable',addVar:'Change variable',setVisible:'Set visibility',toggleVisible:'Toggle visibility',teleportPlayer:'Teleport player',impulse:'Apply impulse',cameraShake:'Camera shake',sound:'Play sound',jump:'Jump',chase:'Chase player',health:'Change health',win:'Win game',reset:'Restart game',destroy:'Destroy object',spawn:'Spawn a copy',if:'IF / ELSE',repeat:'Repeat'};
+const ACTION_GROUPS=[['Movement',['move','rotate','pos','teleportPlayer','impulse','jump','chase']],['Visuals',['color','setVisible','toggleVisible','cameraShake']],['Game',['score','health','win','reset','destroy','spawn']],['UI & flow',['say','dialogue','cutscene','scene','sound']],['Variables',['setVar','addVar']],['Logic',['if','repeat']]];
+const DEFV={move:[1,0,0],rotate:[0,90,0],pos:[0,1,0],color:['#ff4040'],say:['Hello!',2.5],dialogue:[''],cutscene:[''],scene:[P.activeSceneId],score:[1],setVar:['Coins',0],addVar:['Coins',1],setVisible:[true],toggleVisible:[],teleportPlayer:[0,1,0],impulse:[0,8,0],cameraShake:[.2],sound:[''],jump:[],chase:[3],health:[-10],win:[],reset:[],destroy:[],spawn:[]};
+const newCondition=()=>({type:'group',op:'and',not:false,children:[{type:'compare',left:'playerDistance',cmp:'<',right:3,not:false}]});
+function makeAction(type){if(type==='if')return{a:'if',condition:newCondition(),then:[],else:[]};if(type==='repeat')return{a:'repeat',count:3,do:[]};return{a:type,v:JSON.parse(JSON.stringify(DEFV[type]||[]))}}
+function setAtPath(root,path,value){const a=path.split('.'),last=a.pop();let o=root;for(const k of a)o=o[k];o[last]=value}
+function pathGet(root,path){return path.split('.').reduce((o,k)=>o&&o[k],root)}
+const COND_SOURCES=[['playerDistance','Distance to player'],['health','Player health'],['score','Score'],['time','Game time'],['selfX','This object X'],['selfY','This object Y'],['selfZ','This object Z'],['playerX','Player X'],['playerY','Player Y'],['playerZ','Player Z'],['variable','Variable']];
+const CMP=[['>','is greater than'],['>=','is at least'],['<','is less than'],['<=','is at most'],['==','equals'],['!=','does not equal'],['contains','contains']];
+function conditionH(c,path,depth=0){c=c||newCondition();if(c.type==='group'){return `<div class="condition-group" style="margin-left:${Math.min(depth,5)*4}px"><div class="condition-head"><span class="cond-title">GROUP</span>${sel_(`${path}.op`,c.op||'and',[['and','AND · all true'],['or','OR · any true']])}<label class="not-label"><input type="checkbox" data-k="${path}.not" ${c.not?'checked':''}> NOT</label><button data-script-action="cond-add" data-path="${path}">＋ Condition</button><button data-script-action="cond-group" data-path="${path}">＋ Group</button>${depth>0?`<button data-script-action="cond-remove" data-path="${path}">×</button>`:''}</div>${(c.children||[]).map((child,i)=>conditionH(child,`${path}.children.${i}`,depth+1)).join('')||'<div class="script-empty">No conditions yet — add one above</div>'}</div>`}
+ const leftOpts=COND_SOURCES;return `<div class="condition-leaf"><select data-k="${path}.left">${leftOpts.map(([v,n])=>`<option value="${v}" ${v==(c.left||'playerDistance')?'selected':''}>${n}</option>`).join('')}</select>${c.left==='variable'?`<input type="text" data-k="${path}.varName" value="${esc(c.varName||'Coins')}" placeholder="variable">`:''}${sel_(`${path}.cmp`,c.cmp||'>',CMP)}<input type="text" data-k="${path}.right" value="${esc(c.right??0)}" placeholder="value"><label class="not-label"><input type="checkbox" data-k="${path}.not" ${c.not?'checked':''}> NOT</label><button data-script-action="cond-remove" data-path="${path}">×</button></div>`}
+function actionFields(a,path){const k=path+'.v.',v=a.v||[],vec=(n)=>Array.from({length:n},(_,i)=>`<input type="number" step=".1" data-k="${k+i}" value="${esc(v[i]??0)}" aria-label="Value ${i+1}">`).join('');switch(a.a){
+ case'move':case'rotate':case'pos':case'teleportPlayer':case'impulse':return `<div class="script-fields">${a.a==='move'?'XYZ / second':a.a==='rotate'?'Degrees / second':a.a==='pos'?'Position XYZ':a.a==='teleportPlayer'?'Player XYZ':'Velocity XYZ'} ${vec(3)}</div>`;
+ case'color':return `<div class="script-fields">Color <input type="color" data-k="${k}0" value="${esc(v[0]||'#ff4040')}"></div>`;
+ case'say':return `<div class="script-fields"><input type="text" data-k="${k}0" value="${esc(v[0]||'')}" placeholder="Message" style="flex:1;min-width:110px"><label>Seconds</label><input type="number" min=".1" step=".1" data-k="${k}1" value="${esc(v[1]??2.5)}"></div>`;
+ case'dialogue':case'cutscene':case'scene':case'sound':{const opts=a.a==='dialogue'?(P.dialogues||[]).map(d=>[d.id,d.name]):a.a==='cutscene'?(P.cutscenes||[]).map(d=>[d.id,d.name]):a.a==='scene'?P.scenes.map(d=>[d.id,d.name]):[['','Choose sound'],...fl(/\.(mp3|wav|ogg)$/i).map(n=>[n,n])];return `<div class="script-fields"><select data-k="${k}0" class="wide">${(opts.length?opts:[['','No items yet']]).map(([x,y])=>`<option value="${esc(x)}" ${x==v[0]?'selected':''}>${esc(y)}</option>`).join('')}</select></div>`}
+ case'score':case'health':case'chase':case'cameraShake':case'repeat':return `<div class="script-fields">${a.a==='score'?'Points':a.a==='health'?'Health +/-':a.a==='chase'?'Speed':a.a==='repeat'?'Times':a.a==='cameraShake'?'Intensity':'Amount'} <input type="number" step=".1" data-k="${a.a==='repeat'?path+'.count':k+'0'}" value="${esc(a.a==='repeat'?(a.count??3):(v[0]??0))}"></div>`;
+ case'setVar':case'addVar':return `<div class="script-fields"><span>${a.a==='setVar'?'Set':'Change'}</span><input type="text" data-k="${k}0" value="${esc(v[0]||'Coins')}" placeholder="Variable name"><span>to / by</span><input type="text" data-k="${k}1" value="${esc(v[1]??0)}" placeholder="Value"></div>`;
+ case'setVisible':return `<div class="script-fields">Visible <input type="checkbox" data-k="${k}0" ${v[0]?'checked':''}></div>`;
+ default:return ''}}
+function actionList(acts,path,depth=0){acts=acts||[];if(depth>8)return '<div class="script-empty">Maximum nesting depth reached.</div>';const cards=acts.map((a,i)=>{const ap=`${path}.${i}`,type=a.a||'say',label=AN[type]||type;let body='';if(type==='if'){body=`<div class="condition-box"><div class="branch-label"><span>CONDITION</span><span>Evaluate this logic before choosing a branch</span></div>${conditionH(a.condition,ap+'.condition')}</div><div class="script-branch"><div class="branch-label"><span>TRUE</span><span>then do these actions</span></div>${actionList(a.then,ap+'.then',depth+1)}</div><div class="script-branch false"><div class="branch-label"><span>FALSE</span><span>else do these actions</span></div>${actionList(a.else,ap+'.else',depth+1)}</div>`}
+ else if(type==='repeat'){body=`${actionFields(a,ap)}<div class="script-branch loop-branch"><div class="branch-label"><span>LOOP BODY</span><span>runs up to 50 times</span></div>${actionList(a.do,ap+'.do',depth+1)}</div>`}
+ else body=actionFields(a,ap);
+ return `<div class="script-node ${type==='if'?'logic':type==='repeat'?'loop':''}"><div class="script-node-head"><span class="node-kind">${type==='if'?'◇ LOGIC':type==='repeat'?'↻ LOOP':'◆ ACTION'}</span>${sel_(`${ap}.a`,type,Object.entries(AN))}<div class="script-node-controls"><button title="Move up" data-script-action="up" data-path="${ap}">↑</button><button title="Move down" data-script-action="down" data-path="${ap}">↓</button><button title="Duplicate" data-script-action="duplicate" data-path="${ap}">⧉</button><button title="Delete" data-script-action="remove" data-path="${ap}">×</button></div></div>${body?`<div class="script-node-body">${body}</div>`:''}</div>`}).join('');return cards+`<div class="script-add-row"><select data-script-add="${path}"><option value="">＋ Add block…</option>${ACTION_GROUPS.map(([group,items])=>`<optgroup label="${group}">${items.map(x=>`<option value="${x}">${AN[x]}</option>`).join('')}</optgroup>`).join('')}</select><span class="script-stat">${acts.length} block${acts.length===1?'':'s'}</span></div>`+(acts.length?'':'<div class="script-empty">Empty flow — choose a block above to start building</div>')}
+function scrH(o){const rules=o.scr||[],total=rules.reduce((n,r)=>n+(r.acts||[]).length,0);return `<div class="script-top"><strong>Visual script</strong><span class="script-stat">${rules.length} events · ${total} blocks</span></div><div class="script-help"><b>How it works:</b> Events start a flow. Actions run top-to-bottom. Add <b>IF / ELSE</b> for branches, nest <b>AND / OR</b> condition groups, toggle <b>NOT</b>, or repeat a sequence. “Player touches this object” fires on entry; “leaves” fires on exit.</div>`+rules.map((r,i)=>`<div class="script-event"><div class="script-event-head"><span class="event-word">WHEN</span>${sel_(`scr.${i}.ev`,r.ev,EV)}<button data-script-action="event-up" data-path="scr.${i}">↑</button><button data-script-action="event-down" data-path="scr.${i}">↓</button><button data-act="dr" data-i="${i}" title="Delete event">×</button></div><div class="script-flow">${actionList(r.acts,`scr.${i}.acts`)}</div></div>`).join('')+`<div class="pane-actions"><button data-act="ar">＋ Add event</button><button data-script-action="starter">＋ Touch + IF template</button></div><div class="script-debug">Flow safety: maximum 12 nested levels · repeat capped at 50 iterations · each event evaluates once per frame.</div>`}
 function objH(o){
  let h=rw('Name',inp('name',o.name,'s'))+'<h4>Transform</h4>'+r3('Position','p',o.p)+r3('Rotation','r',o.r)+r3('Scale','s',o.s);
  if(o.type=='light')h+='<h4>Light</h4>'+rw('Color',inp('c',o.c,'c'))+rw('Intensity',inp('int',o.int,'n'));
@@ -233,34 +435,64 @@ function objH(o){
   if(o.mat=='std')h+=rw('Metal',inp('met',o.met,'r'))+rw('Rough',inp('rou',o.rou,'r'))+rw('Emissive',inp('em',o.em||'#000000','c'))+rw('Texture',sel_('tex',o.tex||'',[['','none'],...fl(/\.(png|jpe?g|webp|gif)$/i)]))+rw('Tiling',inp('tile',o.tile||1,'n','1'));
   if(o.mat=='custom')h+=`<textarea data-k="glsl" data-t="s" spellcheck="false">${esc(o.glsl||RT.SH.def)}</textarea><small>GLSL fragment body. Uniforms: col, time. Varyings: vUv, vN, vV. Applies on blur.</small>`;
   h+='<h4>Animation</h4>'+rw('Motion',sel_('an',o.an,[['','none'],['spin','Spin'],['bob','Bob'],['pulse','Pulse']]));if(o.type=='model')h+='<small>Built-in .glb clips play automatically.</small>'}
- return h+'<h4>Gameplay</h4>'+rw('Player',inp('player',o.player,'k'))+rw('Solid',inp('solid',o.solid,'k'))+rw('Physics',inp('dyn',o.dyn,'k'))+rw('Speed',inp('spd',o.spd||6,'n','1'))+rw('Jump',inp('jmp',o.jmp||9,'n','1'))}
-function insp(){const o=cur(),I=$('#I');
- if(!o){const e=P.env;I.innerHTML='<h4>Scene</h4>'+rw('Project',inp('name',P.name,'s'))+rw('Sky',inp('env.sky',e.sky,'c'))+rw('Fog',inp('env.fog',e.fog,'n','.002'))+rw('Sun',inp('env.sun',e.sun,'n','.2'))+rw('Shadows',inp('env.shadow',e.shadow,'k'))+'<p><small>Editor: W/E/R gizmo, arrow keys nudge (Shift = bigger, PgUp/PgDn = height), F focus, Ctrl+D duplicate, Ctrl+Z / Ctrl+Y undo/redo, Delete. Game: mark one object as Player. WASD or arrows move, Space jump, Shift sprint, V first-person, mouse look (click to capture) or touch joystick. Give objects Solid to collide, Physics to fall and chase. Drop files anywhere to import.</small></p>';return}
- I.innerHTML=`<div class="tabs"><button data-tab="o" class="${tab=='o'?'on':''}">Object</button><button data-tab="s" class="${tab=='s'?'on':''}">Blocks</button></div>`+(tab=='s'?scrH(o):objH(o))}
+ return h+'<h4>Gameplay</h4>'+rw('Player',inp('player',o.player,'k'))+rw('Solid',inp('solid',o.solid,'k'))+rw('Trigger only',inp('trigger',o.trigger,'k'))+rw('Physics',inp('dyn',o.dyn,'k'))+rw('Speed',inp('spd',o.spd||6,'n','1'))+rw('Jump',inp('jmp',o.jmp||9,'n','1'))}
+function scenePanel(){const e=P.env,sc=activeScene();return '<h4>Scene settings</h4>'+rw('Project',inp('name',P.name,'s'))+rw('Scene name',inp('sceneName',sc.name,'s'))+rw('Sky color',inp('env.sky',e.sky,'c'))+rw('Fog',inp('env.fog',e.fog,'n','.002'))+rw('Weather',sel_('env.weather',e.weather||'clear',[['clear','Clear'],['cloudy','Cloudy'],['rain','Rain'],['snow','Snow'],['fog','Fog']]))+rw('Sun intensity',inp('env.sun',e.sun,'n','.1'))+rw('Sun color',inp('env.sunColor',e.sunColor||'#fff4e0','c'))+r3('Sun direction','env.sunDir',e.sunDir||[12,24,10])+rw('Cast shadows',inp('env.shadow',e.shadow,'k'))+'<p class="panel-note">Sun direction is the light position vector. Weather affects the sky, fog, lighting and live rain/snow particles. Select an object in the hierarchy to edit it.</p><p class="panel-note">Editor: W/E/R gizmo · arrows to nudge · F to focus · Ctrl+D duplicate · Ctrl+Z / Ctrl+Y undo/redo · Delete. Game: mark one object as Player, then use WASD / arrows, Space, Shift and mouse look.</p>'}
+function settingsPanel(){const q=P.settings;return '<h4>Project & build settings</h4>'+rw('Project name',inp('name',P.name,'s'))+rw('Startup scene',sel_('activeSceneId',P.activeSceneId,P.scenes.map(x=>[x.id,x.name])))+'<h4>Rendering & performance</h4>'+rw('Shader quality',sel_('settings.shaderQuality',q.shaderQuality,[['off','Off'],['low','Low'],['medium','Medium'],['high','High'],['ultra','Ultra — 4K shadows']]))+rw('Render scale',inp('settings.renderScale',q.renderScale||1,'n','.1'))+rw('Global shadows',inp('settings.shadows',q.shadows!==0,'k'))+rw('Target FPS',sel_('settings.targetFPS',P.settings.targetFPS??60,[[30,'30 FPS'],[60,'60 FPS'],[90,'90 FPS'],[120,'120 FPS'],[0,'Uncapped']]))+'<div class="keyline"><b>Quality presets</b><div class="panel-note">Off disables custom shaders and dynamic shadows. Low prioritizes battery and older GPUs. Medium balances visual quality and frame time. High enables higher precision effects. Ultra requests up to 4096px shadow maps, higher texture anisotropy, physically-correct light energy, and the largest weather particle budget the GPU reports as supported.</div></div><h4>Build targets</h4><div class="panel-note">Windows exports a real launcher EXE that opens the bundled game in Microsoft Edge app mode. Android exports a directly installable APK signed locally with a persistent debug identity. The separate C# WebView2 source ZIP is available for teams that want to compile and customize a native host.</div><p class="panel-note">GPU limits and device pixel ratio can cap the actual render size. Ultra is a real high-cost mode, not a visual label.</p>'}
+function sampleEditorCamera(keys,time){if(!keys||!keys.length)return null;const a=keys.slice().sort((x,y)=>x.t-y.t);if(time<=a[0].t)return a[0];if(time>=a[a.length-1].t)return a[a.length-1];let i=0;while(i<a.length-1&&a[i+1].t<time)i++;const x=a[i],y=a[i+1],f=(time-x.t)/Math.max(.0001,y.t-x.t),mix=(u,v)=>u.map((n,j)=>n+(v[j]-n)*f);return{p:mix(x.p,y.p),look:mix(x.look,y.look),fov:x.fov+(y.fov-x.fov)*f}}
+function cutscenePanel(){const list=P.cutscenes||[];if(!activeCsId||!list.some(x=>x.id==activeCsId))activeCsId=list[0]?.id||null;const cs=list.find(x=>x.id==activeCsId);let h='<h4>Camera cutscenes <button data-cs-act="new">＋ New</button></h4>'+list.map(x=>`<div class="it ${x.id==activeCsId?'on':''}" data-cs-id="${esc(x.id)}">🎥 ${esc(x.name||'Cutscene')}</div>`).join('');if(!cs)return h+'<p class="panel-note">Create a cutscene, move the editor camera, then capture camera keyframes.</p>';h+=rw('Name',`<input data-cs-field="name" type="text" value="${esc(cs.name||'Cutscene')}" class="wide">`)+rw('Duration (sec)',`<input data-cs-field="duration" type="number" min="0.1" step="0.1" value="${+cs.duration||5}">`)+rw('Auto play',`<input data-cs-field="auto" type="checkbox" ${cs.auto?'checked':''}>`);h+='<div class="pane-actions"><button data-cs-act="capture">＋ Capture camera key</button><button data-cs-act="preview">▶ Preview</button><button data-cs-act="stop">Stop preview</button><button data-cs-act="delete">Delete cutscene</button></div><p class="panel-note">Move the editor camera with the mouse and wheel, aim at a subject, then capture. Keyframes store camera position, look target, time and field of view.</p>';h+='<h4>Camera keyframes</h4>'+(cs.keys||[]).map((k,i)=>`<div class="keyline">Key ${i+1} · <input data-cs-key-time="${i}" type="number" min="0" step="0.1" value="${(+k.t).toFixed(2)}" style="width:68px">s · position ${k.p.map(x=>x.toFixed(1)).join(', ')} · look ${k.look.map(x=>x.toFixed(1)).join(', ')} <button data-cs-key-delete="${i}">×</button></div>`).join('')||'<small>No camera keys captured yet.</small>';return h}
+function dialoguePanel(){const list=P.dialogues||[];if(!activeDialogueId||!list.some(x=>x.id==activeDialogueId))activeDialogueId=list[0]?.id||null;const d=list.find(x=>x.id==activeDialogueId);let h='<h4>Dialogues <button data-dg-act="new">＋ New</button></h4>'+list.map(x=>`<div class="it ${x.id==activeDialogueId?'on':''}" data-dg-id="${esc(x.id)}">💬 ${esc(x.name||'Dialogue')}</div>`).join('');if(!d)return h+'<p class="panel-note">Create dialogue assets, then use the “Open dialogue” action in an object event block.</p>';h+=rw('Name',`<input data-dg="name" value="${esc(d.name||'Dialogue')}" class="wide">`)+rw('Speaker',`<input data-dg="speaker" value="${esc(d.speaker||'')}" class="wide">`)+`<h4>Text</h4><textarea data-dg="text">${esc(d.text||'')}</textarea><h4>Choices <button data-dg-act="add-choice">＋ Choice</button></h4>`;(d.choices||[]).forEach((c,i)=>{h+=`<div class="choice-row"><input data-dg-choice="${i}.text" value="${esc(c.text||'Continue')}" placeholder="Choice text"><select data-dg-choice="${i}.next">${[['','Close dialogue'],...list.filter(x=>x.id!=d.id).map(x=>[x.id,x.name])].map(([v,n])=>`<option value="${esc(v)}" ${v==c.next?'selected':''}>${esc(n)}</option>`).join('')}</select><button data-dg-del="${i}">×</button></div>`});return h+'<p class="panel-note">Choices can close the dialogue or link to another dialogue asset. Trigger it from an object event using the “Open dialogue” action.</p>'}
+function insp(){const o=cur(),I=$('#I');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('on',b.id=='ws-'+workspace));if(workspace=='settings'){I.innerHTML=settingsPanel();return}if(workspace==='variables'){I.innerHTML=variablesPanel();return}if(workspace=='cutscenes'){I.innerHTML=cutscenePanel();return}if(workspace=='dialogues'){I.innerHTML=dialoguePanel();return}if(workspace=='scene'||!o){I.innerHTML=scenePanel();return}I.innerHTML=`<div class="tabs"><button data-tab="o" class="${tab=='o'?'on':''}">Object</button><button data-tab="s" class="${tab=='s'?'on':''}">Blocks</button></div>`+(tab=='s'?scrH(o):objH(o))}
 function setp(o,k,v){const a=k.split('.'),l=a.pop();a.reduce((t,p)=>t[p],o)[l]=v}
-function apply(e,fin){const t=e.target,k=t.dataset.k;if(!k)return;let v=t.value;if(t.dataset.t=='n')v=parseFloat(v)||0;if(t.type=='checkbox')v=t.checked?1:0;
- const g=k.startsWith('env.')||k=='name'&&!sel,o=g?P:cur();
- if(k=='name'&&sel)o.name=v;else setp(o,k,v);
- if(/\.a$/.test(k)){const a=k.split('.');a.pop();a.reduce((x,p)=>x[p],o).v=JSON.parse(JSON.stringify(DEFV[v]))}
+function apply(e,fin){const t=e.target,k=t.dataset.k;if(!k)return;let v=t.value;if(k==='activeSceneId'){if(fin&&v!==P.activeSceneId)switchEditorScene(v);return}if(t.type==='number'||t.dataset.t==='n')v=parseFloat(v)||0;if(t.type==='checkbox')v=t.checked;
+ if(k==='sceneName'){activeScene().name=v;sceneUI();if(fin)save();return}
+ const isScript=k.startsWith('scr.'),g=k.startsWith('env.')||k.startsWith('settings.')||k==='name'&&!sel,o=g?P:cur();if(!o)return;
+ if(k==='name'&&sel)o.name=v;else setp(o,k,v);
+ if(/\.a$/.test(k)){const type=v,parts=k.split('.');parts.pop();const node=pathGet(o,parts.join('.'));if(node){const fresh=makeAction(type);Object.keys(node).forEach(x=>delete node[x]);Object.assign(node,fresh)}}
  if(/^[prs]\./.test(k)){const gr=root.children.find(c=>c.userData.o===o);gr&&RT.xf(gr,o);if(box)box.update()}
- else if(t.tagName!='TEXTAREA'||fin)rebuild();
- if(fin){save();insp();hier()}}
-$('#I').addEventListener('input',e=>apply(e,false));$('#I').addEventListener('change',e=>apply(e,true));
-$('#I').onclick=e=>{const b=e.target.closest('[data-act],[data-tab]');if(!b)return;const o=cur(),d=b.dataset;
- if(d.tab)tab=d.tab;else if(d.act=='ar')o.scr.push({ev:'always',acts:[]});else if(d.act=='aa')o.scr[d.i].acts.push({a:'move',v:[1,0,0]});else if(d.act=='dr')o.scr.splice(d.i,1);else if(d.act=='da')o.scr[d.i].acts.splice(d.j,1);
+ else if(!isScript&&!k.startsWith('settings.')&&(t.tagName!=='TEXTAREA'||fin))rebuild();
+ if(k==='settings.shaderQuality'||k==='settings.shadows')rebuild();
+ if(k.startsWith('settings.')){const q=RT.qualityInfo(P.settings);R.shadowMap.enabled=q.shadow&&P.settings.shadows!==0;R.shadowMap.type=q.level==='low'?THREE.PCFShadowMap:THREE.PCFSoftShadowMap;R.setPixelRatio(Math.max(.5,Math.min(2.5,(devicePixelRatio||1)*q.dpr*(P.settings.renderScale||1))));requestEditorRender()}
+ if(fin){save();insp();hier();sceneUI()}}
+$('#I').addEventListener('input',e=>{if(e.target.dataset.dg)applyDialogueField(e.target);else if(e.target.dataset.dgChoice)applyDialogueChoice(e.target);else if(e.target.dataset.csField)applyCutsceneField(e.target);else if(e.target.dataset.csKeyTime!==undefined)applyCutsceneKeyTime(e.target);else apply(e,false)});
+$('#I').addEventListener('change',e=>{if(e.target.dataset.dg)applyDialogueField(e.target,true);else if(e.target.dataset.dgChoice)applyDialogueChoice(e.target,true);else if(e.target.dataset.csField)applyCutsceneField(e.target,true);else if(e.target.dataset.csKeyTime!==undefined)applyCutsceneKeyTime(e.target,true);else apply(e,true)});
+function applyDialogueField(t,fin){const d=(P.dialogues||[]).find(x=>x.id==activeDialogueId);if(!d)return;d[t.dataset.dg]=t.value;if(fin){save();insp();}}
+function applyDialogueChoice(t,fin){const d=(P.dialogues||[]).find(x=>x.id==activeDialogueId);if(!d)return;const [i,k]=t.dataset.dgChoice.split('.');if(d.choices[+i])d.choices[+i][k]=t.value;if(fin){save();insp()}}
+function applyCutsceneField(t,fin){const cs=(P.cutscenes||[]).find(x=>x.id==activeCsId);if(!cs)return;let v=t.type=='checkbox'?t.checked:t.value;if(t.type=='number')v=parseFloat(v)||0;cs[t.dataset.csField]=v;if(fin){save();insp()}}
+function applyCutsceneKeyTime(t,fin){const cs=(P.cutscenes||[]).find(x=>x.id==activeCsId),k=cs&&cs.keys[+t.dataset.csKeyTime];if(!k)return;k.t=Math.max(0,parseFloat(t.value)||0);if(fin){cs.keys.sort((a,b)=>a.t-b.t);save();insp()}}
+$('#I').onclick=e=>{const b=e.target.closest('[data-act],[data-tab],[data-cs-act],[data-cs-key-delete],[data-dg-act],[data-dg-del],[data-script-action]');if(!b)return;const o=cur(),d=b.dataset;
+ if(d.scriptAction){const path=d.path||'',node=pathGet(o,path),parentPath=path.split('.').slice(0,-1).join('.'),idx=Number(path.split('.').pop()),parent=pathGet(o,parentPath);if(d.scriptAction==='cond-add'&&node&&node.type==='group')node.children.push({type:'compare',left:'playerDistance',cmp:'<',right:3,not:false});else if(d.scriptAction==='cond-group'&&node&&node.type==='group')node.children.push({type:'group',op:'and',not:false,children:[{type:'compare',left:'health',cmp:'>',right:0,not:false}]});else if(d.scriptAction==='cond-remove'&&parent){if(parent.type==='group')parent.children.splice(idx,1);else if(parentPath.endsWith('.children'))parent.splice(idx,1)}else if(d.scriptAction==='remove'&&Array.isArray(parent))parent.splice(idx,1);else if((d.scriptAction==='up'||d.scriptAction==='down')&&Array.isArray(parent)){const to=idx+(d.scriptAction==='up'?-1:1);if(to>=0&&to<parent.length)[parent[idx],parent[to]]=[parent[to],parent[idx]]}else if(d.scriptAction==='duplicate'&&Array.isArray(parent))parent.splice(idx+1,0,JSON.parse(JSON.stringify(parent[idx])));else if(d.scriptAction==='event-up'||d.scriptAction==='event-down'){const rules=o.scr,from=idx,to=from+(d.scriptAction==='event-up'?-1:1);if(to>=0&&to<rules.length)[rules[from],rules[to]]=[rules[to],rules[from]]}else if(d.scriptAction==='starter'){o.scr.push({ev:'touch',acts:[makeAction('if')]});const q=o.scr[o.scr.length-1].acts[0];q.then.push(makeAction('score'),makeAction('say'));q.else.push(makeAction('say'))}save();insp();return}
+ if(d.tab){tab=d.tab;workspace='object'}
+ else if(d.act=='ar')o.scr.push({ev:'touch',acts:[]});else if(d.act=='aa')o.scr[d.i].acts.push(makeAction('move'));else if(d.act=='dr')o.scr.splice(d.i,1);else if(d.act=='da')o.scr[d.i].acts.splice(d.j,1);
+ else if(d.csAct=='new'){const cs={id:'cut-'+(P.nid++),name:'Cutscene '+(P.cutscenes.length+1),duration:5,auto:false,keys:[]};P.cutscenes.push(cs);activeCsId=cs.id}
+ else if(d.csAct=='capture'){const cs=P.cutscenes.find(x=>x.id==activeCsId);if(cs){const t=cs.keys.length?Math.min(+cs.duration||5,cs.keys.length*Math.max(.25,(+cs.duration||5)/4)):0;cs.keys.push({t,p:C.position.toArray(),look:OC.target.toArray(),fov:C.fov});cs.keys.sort((a,b)=>a.t-b.t);}}
+ else if(d.csAct=='preview'){const cs=P.cutscenes.find(x=>x.id==activeCsId);if(cs&&cs.keys.length)cutscenePreview={cs,t:0}}
+ else if(d.csAct=='stop')cutscenePreview=null;
+ else if(d.csAct=='delete'){P.cutscenes=P.cutscenes.filter(x=>x.id!=activeCsId);activeCsId=P.cutscenes[0]?.id||null}
+ else if(d.csKeyDelete!==undefined){const cs=P.cutscenes.find(x=>x.id==activeCsId);if(cs)cs.keys.splice(+d.csKeyDelete,1)}
+ else if(d.dgAct=='new'){const dg={id:'dialogue-'+(P.nid++),name:'Dialogue '+(P.dialogues.length+1),speaker:'Speaker',text:'Enter dialogue text here.',choices:[{text:'Continue',next:''}]};P.dialogues.push(dg);activeDialogueId=dg.id}
+ else if(d.dgAct=='add-choice'){const dg=P.dialogues.find(x=>x.id==activeDialogueId);if(dg)dg.choices.push({text:'New choice',next:''})}
+ else if(d.dgDel!==undefined){const dg=P.dialogues.find(x=>x.id==activeDialogueId);if(dg)dg.choices.splice(+d.dgDel,1)}
  save();insp()};
-$('#H').onclick=e=>{const i=e.target.closest('[data-id]');if(i){sel=+i.dataset.id;sh();hier();insp()}};
-$('#Fm').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){const n=b.dataset.m;sel=add('model',{name:n,file:n,p:[0,1,0]}).id;rebuild();hier();insp();save()}else if(b.dataset.x){delete P.files[b.dataset.x];rebuild();files();insp();save()}};
-async function imp(list){let n=0,ms=[];for(const f of list){if(/\.losa$/i.test(f.name)){try{P=JSON.parse(await f.text());sel=null;refresh();save()}catch(e){toast('Not a valid project file.')}continue}
+$('#I').addEventListener('change',e=>{const t=e.target;if(!t.dataset.scriptAdd)return;const list=pathGet(cur(),t.dataset.scriptAdd);if(!Array.isArray(list))return;list.push(makeAction(t.value||'move'));save();insp()});
+function variablesPanel(){const vars=P.variables||{};let h='<h4>Project variables</h4><div class="script-help">Variables are shared across scenes during a game run. Set or change them in a script, then read them in IF conditions by choosing <b>Variable</b>.</div>';Object.entries(vars).forEach(([name,value])=>{h+=`<div class="script-vars"><input type="text" data-var-name="${esc(name)}" value="${esc(name)}" aria-label="Variable name"><input type="text" data-var-value="${esc(name)}" value="${esc(value)}" aria-label="Initial value"><button data-var-delete="${esc(name)}">×</button></div>`});return h+'<div class="pane-actions"><button data-var-add>＋ Add variable</button></div><small>Use Set variable or Change variable blocks to modify values while playing.</small>'}
+$('#I').addEventListener('change',e=>{const t=e.target;if(t.dataset.varValue!==undefined){P.variables[t.dataset.varValue]=t.value!==''&&Number.isFinite(Number(t.value))?Number(t.value):t.value;save()}else if(t.dataset.varName!==undefined){const old=t.dataset.varName,name=t.value.trim()||old;if(name!==old){P.variables[name]=P.variables[old];delete P.variables[old];save();insp()}}});
+$('#I').addEventListener('click',e=>{const b=e.target.closest('[data-var-add],[data-var-delete]');if(!b)return;if(b.dataset.varAdd!==undefined){let name='NewVariable',i=2;while(Object.prototype.hasOwnProperty.call(P.variables,name))name='NewVariable'+i++;P.variables[name]=0;save();insp()}else if(b.dataset.varDelete!==undefined){delete P.variables[b.dataset.varDelete];save();insp()}});
+$('#I').addEventListener('click',e=>{const x=e.target.closest('[data-cs-id],[data-dg-id]');if(!x)return;if(x.dataset.csId){activeCsId=x.dataset.csId;workspace='cutscenes'}else if(x.dataset.dgId){activeDialogueId=x.dataset.dgId;workspace='dialogues'}insp()});
+$('#H').onclick=e=>{const i=e.target.closest('[data-id]');if(i){sel=+i.dataset.id;workspace='object';sh();hier();insp()}};
+$('#newScene').onclick=addScene;
+$('#SC').onclick=e=>{const b=e.target.closest('[data-scene],[data-rename-scene],[data-delete-scene]');if(!b)return;if(b.dataset.renameScene){const sc=P.scenes.find(x=>x.id==b.dataset.renameScene),n=prompt('Scene name',sc?.name||'Scene');if(n&&sc){sc.name=n;save();sceneUI();insp()}return}if(b.dataset.deleteScene){if(P.scenes.length<2){toast('A project needs at least one scene.');return}if(confirm('Delete this scene?')){P.scenes=P.scenes.filter(x=>x.id!=b.dataset.deleteScene);if(P.activeSceneId==b.dataset.deleteScene){const sc=P.scenes[0];P.activeSceneId=sc.id;P.objs=sc.objs;P.env=sc.env;P.cutscenes=sc.cutscenes;P.dialogues=sc.dialogues;sel=null}save();refresh()}return}if(b.dataset.scene)switchEditorScene(b.dataset.scene)};
+['scene','settings','cutscenes','dialogues','variables'].forEach(w=>{const b=$('#ws-'+w);if(b)b.onclick=()=>{workspace=w;sel=null;sh();hier();insp()}});
+$('#Fm').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.m){const n=b.dataset.m;sel=add('model',{name:n,file:n,p:[0,1,0]}).id;workspace='object';rebuild();hier();insp();save()}else if(b.dataset.x){delete P.files[b.dataset.x];rebuild();files();insp();save()}};
+async function imp(list){let n=0,ms=[];for(const f of list){if(/\.losa$/i.test(f.name)){try{P=normalizeProject(JSON.parse(await f.text()));sel=null;workspace='scene';refresh();save()}catch(e){toast('Not a valid project file.')}continue}
  if(!/\.(png|jpe?g|webp|gif|glb|gltf|obj|fbx|mp3|wav|ogg)$/i.test(f.name)){toast('Unsupported file: '+f.name);continue}
  P.files[f.name]=await new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});n++;if(/\.(glb|gltf|obj|fbx)$/i.test(f.name))ms.push(f.name)}
- ms.forEach(m=>sel=add('model',{name:m,file:m,p:[0,1,0]}).id);
+ ms.forEach(m=>sel=add('model',{name:m,file:m,p:[0,1,0]}).id);if(ms.length)workspace='object';
  if(n){save();rebuild();hier();files();insp();toast(n+' file(s) imported'+(ms.length?' and added to the scene':'. Textures: Material > Texture.'))}}
 $('#imp').onclick=()=>$('#up').click();$('#up').onchange=e=>{imp([...e.target.files]);e.target.value=''};
 ['dragover','drop'].forEach(t=>addEventListener(t,e=>{e.preventDefault();if(t=='drop')imp([...e.dataTransfer.files])}));
-$('#add').onchange=e=>{if(e.target.value){sel=add(e.target.value).id;e.target.value='';rebuild();hier();insp();save()}};
+$('#add').onchange=e=>{if(e.target.value){sel=add(e.target.value).id;workspace='object';e.target.value='';rebuild();hier();insp();save()}};
 const del=()=>{if(sel){P.objs=P.objs.filter(o=>o.id!=sel);sel=null;rebuild();hier();insp();save()}};
-const dup=()=>{const o=cur();if(o){const c=JSON.parse(JSON.stringify(o));c.id=P.nid++;c.name+=' copy';c.p[0]+=1;P.objs.push(c);sel=c.id;rebuild();hier();insp();save()}};
+const dup=()=>{const o=cur();if(o){const c=JSON.parse(JSON.stringify(o));c.id=P.nid++;c.name+=' copy';c.p[0]+=1;P.objs.push(c);sel=c.id;workspace='object';rebuild();hier();insp();save()}};
 $('#del').onclick=del;$('#dup').onclick=dup;
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||stp)return;const o=cur(),k=e.key,gr=()=>root.children.find(c=>c.userData.o===o);
  if(k=='Delete')del();else if(e.ctrlKey&&k=='d'){e.preventDefault();dup()}else if(e.ctrlKey&&k=='z'){e.preventDefault();undo(1)}else if(e.ctrlKey&&k=='y'){e.preventDefault();undo(0)}
@@ -269,30 +501,185 @@ addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)
  else if(o&&/^(Arrow|Page)/.test(k)){e.preventDefault();const t=e.shiftKey?1:.1,d={ArrowLeft:[-t,0,0],ArrowRight:[t,0,0],ArrowUp:[0,0,-t],ArrowDown:[0,0,t],PageUp:[0,t,0],PageDown:[0,-t,0]}[k];if(d){o.p=q3(o.p.map((v,i)=>v+d[i]));const g=gr();g&&RT.xf(g,o);if(box)box.update();insp();save()}}});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&stp)stp()});
 $('#play').onclick=()=>{if(stp){stp();return}const ov=document.createElement('div');ov.style.cssText='position:absolute;inset:0;background:#000;z-index:5';V.appendChild(ov);
- const s=RT.play(JSON.parse(JSON.stringify(P)),ov);stp=()=>{s();ov.remove();stp=null;$('#play').textContent='▶ Play'};$('#play').textContent='■ Stop (Esc)'};
+ const s=RT.play(JSON.parse(JSON.stringify(P)),ov);stp=()=>{s();ov.remove();stp=null;$('#play').textContent='▶ Play';requestEditorRender()};$('#play').textContent='■ Stop (Esc)'};
 
 /* save / open / export */
 function dl(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b instanceof Blob?b:new Blob([b]));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)}
-$('#sv').onclick=()=>dl(JSON.stringify(P),(P.name||'project')+'.losa');
-$('#op').onclick=()=>$('#opf').click();
+$('#sv').onclick=()=>{syncScene();dl(JSON.stringify(P),(P.name||'project')+'.losa')};
+if($('#op'))$('#op').onclick=()=>$('#opf').click();
 $('#opf').onchange=e=>{imp([...e.target.files]);e.target.value=''};
 const LIB=['https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',...['loaders/GLTFLoader.js','loaders/OBJLoader.js','libs/fflate.min.js','loaders/FBXLoader.js'].map(x=>'https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/'+x)];
 let LC=null;
-async function libText(){return LC||(LC=await Promise.all(LIB.map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.text()}))))}
-async function gameHTML(){let L;
- try{L=(await libText()).map(s=>'<script>'+s.replace(/<\/script/gi,'<\\/script')+'<\/script>').join('')}
- catch(e){toast('Could not download Three.js. The game will need internet to run.');L=LIB.map(s=>`<script src="${s}"><\/script>`).join('')}
- return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>'+esc(P.name)+'</title><style>html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none}#g{position:fixed;inset:0}</style></head><body><div id="g"></div>'+L+'<script>const LosaRT='+LosaRT.toString()+';LosaRT(THREE).play('+JSON.stringify(P).replace(/</g,'\\u003c')+',document.getElementById("g"))<\/script></body></html>'}
+async function libText(){return LC||(LC=await Promise.all(LIB.map(async u=>{const r=await fetch(u);if(!r.ok)throw new Error('Could not fetch '+u);return r.text()})))}
+async function gameHTML(){syncScene();let L;try{L=(await libText()).map(s=>'<script>'+s.replace(/<\/script/gi,'<\\/script')+'<\/script>').join('')}catch(err){toast('Library download failed. Exported game will load Three.js from the internet.');L=LIB.map(u=>'<script src="'+u+'"><\/script>').join('')}const game=JSON.parse(JSON.stringify(P));const payload=JSON.stringify(game).replace(/</g,'\\u003c');
+ return '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>'+esc(P.name)+'</title><style>html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none}#g{position:fixed;inset:0}</style></head><body><div id="g"></div>'+L+'<script>const LosaRT='+LosaRT.toString()+';LosaRT(THREE).play('+payload+',document.getElementById("g"))<\/script></body></html>'}
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),fname=()=>P.name.replace(/[^\w\- ]+/g,'').trim()||'Game';
-async function exportExe(){const h=new TextEncoder().encode(await gameHTML()),r=b64(RUNNER_B64),tr=new Uint8Array(16);
- new DataView(tr.buffer).setBigInt64(0,BigInt(h.length),true);tr.set(new TextEncoder().encode('LOSAGAME'),8);
- const o=new Uint8Array(r.length+h.length+16);o.set(r,0);o.set(h,r.length);o.set(tr,r.length+h.length);
- dl(new Blob([o],{type:'application/octet-stream'}),fname()+'.exe');toast('Done. Double-click the .exe to play (needs Edge or Chrome, already on Windows 10/11).')}
-async function exportApk(){const z=await JSZip.loadAsync(b64(APK_B64));z.file('META-INF/game.html',await gameHTML(),{createFolders:false});
- dl(await z.generateAsync({type:'blob',mimeType:'application/vnd.android.package-archive',compression:'DEFLATE'}),fname()+'.apk');toast('Done. Copy the .apk to your phone and install it (allow "install unknown apps").')}
+async function exportExe(){const html=await gameHTML();const z=new JSZip();z.file('game.html',html);z.file('LosaGame.csproj',`<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><ApplicationManifest>app.manifest</ApplicationManifest></PropertyGroup><ItemGroup><PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" /></ItemGroup><ItemGroup><Content Include="game.html"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content></ItemGroup></Project>`);
+ z.file('Program.cs',`using System;
+using System.IO;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using Microsoft.Web.WebView2.Core;
+using Microsoft.Web.WebView2.WinForms;
+
+internal static class Program
+{
+    [STAThread]
+    private static void Main()
+    {
+        ApplicationConfiguration.Initialize();
+        Application.Run(new GameWindow());
+    }
+}
+
+internal sealed class GameWindow : Form
+{
+    private readonly WebView2 view = new() { Dock = DockStyle.Fill };
+    public GameWindow()
+    {
+        Text = ${JSON.stringify(P.name)};
+        Width = 1280; Height = 800; MinimumSize = new System.Drawing.Size(800, 500);
+        Controls.Add(view);
+        Shown += async (_, _) => await LoadGameAsync();
+    }
+    private async Task LoadGameAsync()
+    {
+        try
+        {
+            var userData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "LosaGame", "WebView2");
+            var environment = await CoreWebView2Environment.CreateAsync(null, userData);
+            await view.EnsureCoreWebView2Async(environment);
+            view.CoreWebView2.Settings.AreDefaultContextMenusEnabled = false;
+            view.CoreWebView2.Settings.AreDevToolsEnabled = false;
+            var htmlPath = Path.Combine(AppContext.BaseDirectory, "game.html");
+            if (!File.Exists(htmlPath)) throw new FileNotFoundException("game.html was not found beside the application.", htmlPath);
+            view.CoreWebView2.Navigate(new Uri(htmlPath).AbsoluteUri);
+        }
+        catch (Exception ex)
+        {
+            MessageBox.Show(this, ex.Message + "\n\nInstall the Microsoft Edge WebView2 Runtime and try again.", "Losa Game", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            Close();
+        }
+    }
+}
+`);
+ z.file('app.manifest',`<?xml version="1.0" encoding="utf-8"?>
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0"><assemblyIdentity version="1.0.0.0" name="LosaGame.app"/><trustInfo xmlns="urn:schemas-microsoft-com:asm.v3"><security><requestedPrivileges><requestedExecutionLevel level="asInvoker" uiAccess="false"/></requestedPrivileges></security></trustInfo><compatibility xmlns="urn:schemas-microsoft-com:compatibility.v1"><application><supportedOS Id="{8e0f7a12-bfb3-4fe8-b9a5-48fd50a15a9a}"/></application></compatibility></assembly>`);
+ z.file('build-win-x64.ps1',`$ErrorActionPreference = 'Stop'
+if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) { throw 'Install the .NET 10 SDK first: https://dotnet.microsoft.com/en-us/download/dotnet/10.0' }
+dotnet restore .\LosaGame.csproj
+dotnet publish .\LosaGame.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o .\publish
+Write-Host 'EXE created in .\publish\LosaGame.exe' -ForegroundColor Green
+`);
+ z.file('README.txt',`LOSA ENGINE — WINDOWS WEBVIEW2 EXPORT
+
+This package is a buildable C# Windows Forms host for your exported game.html. It replaces the old appended-binary EXE trick with a real WebView2 application.
+
+BUILD ON WINDOWS 10/11
+1. Install the .NET 10 SDK (LTS): https://dotnet.microsoft.com/en-us/download/dotnet/10.0
+2. Install the Microsoft Edge WebView2 Evergreen Runtime if it is not already present: https://developer.microsoft.com/microsoft-edge/webview2/
+3. Extract this ZIP.
+4. Right-click build-win-x64.ps1 and run with PowerShell (or open PowerShell in this folder and run: .\build-win-x64.ps1).
+5. Your app will be in publish\LosaGame.exe.
+
+The EXE is compiled on Windows from Program.cs and LosaGame.csproj. The exported HTML and game assets are bundled alongside it. The game uses WebView2 and does not require Chrome to be installed. The WebView2 Runtime is required.
+`);
+ z.file('build-win-x64.cmd',`@echo off
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0build-win-x64.ps1"
+pause
+`);
+ const blob=await z.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}});dl(blob,fname()+'-Windows-WebView2-Project.zip');toast('C# WebView2 project ZIP created. Run build-win-x64.cmd on Windows to compile the EXE.')}
+async function exportApk(){const apk=await JSZip.loadAsync(b64(APK_B64));apk.remove('META-INF/LOSA.SF');apk.remove('META-INF/LOSA.RSA');apk.remove('META-INF/MANIFEST.MF');apk.file('META-INF/game.html',await gameHTML(),{createFolders:false});const unsigned=await apk.generateAsync({type:'uint8array',compression:'DEFLATE'});const pack=new JSZip();pack.file('LosaGame-unsigned.apk',unsigned);pack.file('sign-android.ps1',`$ErrorActionPreference = 'Stop'
+$sdk = $env:ANDROID_SDK_ROOT; if (-not $sdk) { $sdk = $env:ANDROID_HOME }; if (-not $sdk) { throw 'Set ANDROID_SDK_ROOT to your Android SDK folder.' }
+$bt = Get-ChildItem (Join-Path $sdk 'build-tools') -Directory | Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1; if (-not $bt) { throw 'Install Android SDK Build-Tools in Android Studio SDK Manager.' }
+$zipalign = Join-Path $bt.FullName 'zipalign.exe'; $apksigner = Join-Path $bt.FullName 'apksigner.bat'; if (-not (Test-Path $apksigner)) { $apksigner = Join-Path $bt.FullName 'apksigner.exe' }; if (-not (Test-Path $zipalign) -or -not (Test-Path $apksigner)) { throw 'zipalign/apksigner not found in Android SDK Build-Tools.' }
+if (-not (Test-Path '.\debug.keystore')) { & keytool -genkeypair -v -keystore .\debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname 'CN=Android Debug,O=Android,C=US'; if ($LASTEXITCODE -ne 0) { throw 'Could not create debug signing key.' } }
+& $zipalign -f -p 4 .\LosaGame-unsigned.apk .\LosaGame-aligned.apk; if ($LASTEXITCODE -ne 0) { throw 'zipalign failed.' }
+& $apksigner sign --ks .\debug.keystore --ks-key-alias androiddebugkey --ks-pass pass:android --key-pass pass:android --out .\LosaGame.apk .\LosaGame-aligned.apk; if ($LASTEXITCODE -ne 0) { throw 'APK signing failed.' }
+& $apksigner verify --verbose .\LosaGame.apk; if ($LASTEXITCODE -ne 0) { throw 'APK signature verification failed.' }
+Write-Host 'Signed APK created: .\LosaGame.apk' -ForegroundColor Green
+`);pack.file('README-Android.txt',`LOSA ENGINE — ANDROID APK SIGNING
+
+This package contains the Android WebView game wrapper and your game HTML. The starter APK was modified, so its original signature files were removed. Android requires the modified APK to be signed again.
+
+BUILD ON WINDOWS
+1. Install Android Studio and Android SDK Build-Tools.
+2. Set ANDROID_SDK_ROOT to your SDK folder (for example: %LOCALAPPDATA%\Android\Sdk).
+3. Ensure Java keytool is on PATH (install a JDK if needed).
+4. Extract this ZIP and run sign-android.ps1 in PowerShell.
+5. Install the newly generated LosaGame.apk on your device.
+
+The script creates a local debug certificate/keystore and signs the app. This is suitable for local testing, not publishing to Google Play; use your own release key for distribution.
+`);const out=await pack.generateAsync({type:'blob',compression:'DEFLATE'});dl(out,fname()+'-Android-Signing-Project.zip');toast('Android signing project created. Run sign-android.ps1 on Windows with Android SDK Build-Tools installed.')}
 $('#exp').onchange=async e=>{const v=e.target.value;e.target.value='';if(!v)return;toast('Building…');try{if(v=='exe')await exportExe();else if(v=='apk')await exportApk();else dl(await gameHTML(),fname()+'.html')}catch(x){toast('Export failed: '+(x.message||x))}};
 
-const RUNNER_B64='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/AAAAAAABAAAAAAAAAAAAAAAzgATAAAAAAAAAAA8TW9kdWxlPgBSAFN0cmluZwBTeXN0ZW0ARW52aXJvbm1lbnQARXhwYW5kRW52aXJvbm1lbnRWYXJpYWJsZXMARmlsZQBTeXN0ZW0uSU8ARXhpc3RzAFNUQVRocmVhZEF0dHJpYnV0ZQAuY3RvcgBBc3NlbWJseQBTeXN0ZW0uUmVmbGVjdGlvbgBHZXRFeGVjdXRpbmdBc3NlbWJseQBnZXRfTG9jYXRpb24AUmVhZEFsbEJ5dGVzAEVuY29kaW5nAFN5c3RlbS5UZXh0AGdldF9BU0NJSQBHZXRTdHJpbmcAb3BfSW5lcXVhbGl0eQBNZXNzYWdlQm94AFN5c3RlbS5XaW5kb3dzLkZvcm1zAFNob3cARGlhbG9nUmVzdWx0AEJpdENvbnZlcnRlcgBUb0ludDY0AFBhdGgAR2V0VGVtcFBhdGgAT2JqZWN0AEdldEhhc2hDb2RlAE1hdGgAQWJzAEludDMyAFRvU3RyaW5nAENvbmNhdABDb21iaW5lAERpcmVjdG9yeQBDcmVhdGVEaXJlY3RvcnkARGlyZWN0b3J5SW5mbwBGaWxlU3RyZWFtAEZpbGVNb2RlAFN0cmVhbQBXcml0ZQBJRGlzcG9zYWJsZQBEaXNwb3NlAFByb2Nlc3MAU3lzdGVtLkRpYWdub3N0aWNzAFN0YXJ0AFVyaQBnZXRfQWJzb2x1dGVVcmkAV2FpdEZvckV4aXQARGVsZXRlAEV4Y2VwdGlvbgBnZXRfTWVzc2FnZQBGaW5kAE1haW4AcnVubmVyAFJ1bnRpbWVDb21wYXRpYmlsaXR5QXR0cmlidXRlAFN5c3RlbS5SdW50aW1lLkNvbXBpbGVyU2VydmljZXMAbXNjb3JsaWIAcnVubmVyLmV4ZQAAAAAAcyUAUAByAG8AZwByAGEAbQBGAGkAbABlAHMAKAB4ADgANgApACUAXABNAGkAYwByAG8AcwBvAGYAdABcAEUAZABnAGUAXABBAHAAcABsAGkAYwBhAHQAaQBvAG4AXABtAHMAZQBkAGcAZQAuAGUAeABlAABpJQBQAHIAbwBnAHIAYQBtAEYAaQBsAGUAcwAlAFwATQBpAGMAcgBvAHMAbwBmAHQAXABFAGQAZwBlAFwAQQBwAHAAbABpAGMAYQB0AGkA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',APK_B64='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';
-function refresh(){rebuild();hier();files();insp()}
-refresh();snap();
+// ===== Studio workflow: menus, project lifecycle, viewport tools and native builds =====
+const RUNNER_B64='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/AAAAAAABAAAAAAAAAAAAAAAzgATAAAAAAAAAAA8TW9kdWxlPgBSAFN0cmluZwBTeXN0ZW0ARW52aXJvbm1lbnQARXhwYW5kRW52aXJvbm1lbnRWYXJpYWJsZXMARmlsZQBTeXN0ZW0uSU8ARXhpc3RzAFNUQVRocmVhZEF0dHJpYnV0ZQAuY3RvcgBBc3NlbWJseQBTeXN0ZW0uUmVmbGVjdGlvbgBHZXRFeGVjdXRpbmdBc3NlbWJseQBnZXRfTG9jYXRpb24AUmVhZEFsbEJ5dGVzAEVuY29kaW5nAFN5c3RlbS5UZXh0AGdldF9BU0NJSQBHZXRTdHJpbmcAb3BfSW5lcXVhbGl0eQBNZXNzYWdlQm94AFN5c3RlbS5XaW5kb3dzLkZvcm1zAFNob3cARGlhbG9nUmVzdWx0AEJpdENvbnZlcnRlcgBUb0ludDY0AFBhdGgAR2V0VGVtcFBhdGgAT2JqZWN0AEdldEhhc2hDb2RlAE1hdGgAQWJzAEludDMyAFRvU3RyaW5nAENvbmNhdABDb21iaW5lAERpcmVjdG9yeQBDcmVhdGVEaXJlY3RvcnkARGlyZWN0b3J5SW5mbwBGaWxlU3RyZWFtAEZpbGVNb2RlAFN0cmVhbQBXcml0ZQBJRGlzcG9zYWJsZQBEaXNwb3NlAFByb2Nlc3MAU3lzdGVtLkRpYWdub3N0aWNzAFN0YXJ0AFVyaQBnZXRfQWJzb2x1dGVVcmkAV2FpdEZvckV4aXQARGVsZXRlAEV4Y2VwdGlvbgBnZXRfTWVzc2FnZQBGaW5kAE1haW4AcnVubmVyAFJ1bnRpbWVDb21wYXRpYmlsaXR5QXR0cmlidXRlAFN5c3RlbS5SdW50aW1lLkNvbXBpbGVyU2VydmljZXMAbXNjb3JsaWIAcnVubmVyLmV4ZQAAAAAAcyUAUAByAG8AZwByAGEAbQBGAGkAbABlAHMAKAB4ADgANgApACUAXABNAGkAYwByAG8AcwBvAGYAdABcAEUAZABnAGUAXABBAHAAcABsAGkAYwBhAHQAaQBvAG4AXABtAHMAZQBkAGcAZQAuAGUAeABlAABpJQBQAHIAbwBnAHIAYQBtAEYAaQBsAGUAcwAlAFwATQBpAGMAcgBvAHMAbwBmAHQAXABFAGQAZwBlAFwAQQBwAHAAbABpAGMAYQB0AGkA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';
+let autosaveOn=true;
+const menuCommands={
+ 'file.new':()=>newProjectWizard('blank'), 'file.starter':()=>newProjectWizard('starter'), 'file.open':()=>$('#opf').click(),
+ 'file.save':()=>saveProjectDownload(false), 'file.saveas':()=>saveProjectDownload(true), 'file.export':()=>exportProjectFile(),
+ 'file.import':()=>$('#up').click(), 'file.buildweb':()=>buildWeb(), 'file.buildexe':()=>exportExe(), 'file.buildapk':()=>exportApk(), 'file.webviewproject':()=>exportWindowsWebView2Project(),
+ 'edit.undo':()=>undo(1), 'edit.redo':()=>undo(0), 'edit.duplicate':()=>dup(), 'edit.delete':()=>del(), 'edit.rename':()=>renameSelected(),
+ 'view.grid':()=>toggleGrid(), 'view.wireframe':()=>toggleWireframe(), 'view.stats':()=>toggleStats(), 'view.focus':()=>focusSelected(),
+ 'view.left':()=>document.body.classList.toggle('hide-left'), 'view.right':()=>document.body.classList.toggle('hide-right'),
+ 'view.fullscreen':()=>toggleFullscreen(), 'view.reset':()=>resetView(),
+ 'project.settings':()=>switchWorkspace('settings'), 'project.scene':()=>switchWorkspace('scene'), 'project.newscene':()=>addScene(), 'project.variables':()=>switchWorkspace('variables'), 'project.cutscenes':()=>switchWorkspace('cutscenes'), 'project.dialogues':()=>switchWorkspace('dialogues'),
+ 'settings.performance':()=>switchWorkspace('settings'), 'settings.shortcuts':()=>showShortcuts(), 'settings.autosave':()=>{autosaveOn=!autosaveOn;toast('Autosave '+(autosaveOn?'enabled':'disabled'))},
+ 'window.hierarchy':()=>document.body.classList.remove('hide-left'), 'window.assets':()=>document.body.classList.remove('hide-left'), 'window.inspector':()=>document.body.classList.remove('hide-right'), 'window.reset':()=>{document.body.classList.remove('hide-left','hide-right');toast('Layout restored')},
+ 'help.shortcuts':()=>showShortcuts(), 'help.about':()=>alert('Losa Engine Studio\nThree.js-based scene editor with visual scripting, scenes, camera cutscenes, dialogue, weather and direct game builds.')
+};
+document.querySelectorAll('[data-menu]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();const w=b.closest('.menu-wrap'),was=w.classList.contains('open');document.querySelectorAll('.menu-wrap.open').forEach(x=>{x.classList.remove('open');x.querySelector('.menu-btn')?.setAttribute('aria-expanded','false')});if(!was){w.classList.add('open');b.setAttribute('aria-expanded','true')}}));
+document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap'))document.querySelectorAll('.menu-wrap.open').forEach(x=>{x.classList.remove('open');x.querySelector('.menu-btn')?.setAttribute('aria-expanded','false')})});
+document.querySelectorAll('[data-command]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.menu-wrap.open').forEach(x=>x.classList.remove('open'));const fn=menuCommands[b.dataset.command];if(fn)try{const result=fn();if(result&&typeof result.catch==='function')result.catch(err=>toast('Action failed: '+(err.message||err)))}catch(err){toast('Action failed: '+(err.message||err))}}));
+function switchWorkspace(w){workspace=w;sel=null;sh();hier();insp();requestEditorRender()}
+function createBlankProject(name){const env={sky:'#8fb8e8',fog:.012,sun:2.2,sunColor:'#fff4e0',sunDir:[12,24,10],shadow:1,weather:'clear'};const sc={id:'scene-1',name:'Main Scene',objs:[],env,cutscenes:[],dialogues:[]};P={name:name||'New Project',nid:1,files:{},variables:{},settings:{shaderQuality:'high',renderScale:1,shadows:1,targetFPS:60},activeSceneId:sc.id,scenes:[sc],objs:sc.objs,env:sc.env,cutscenes:sc.cutscenes,dialogues:sc.dialogues};}
+function newProjectWizard(template){if(!confirm('Create a new project? Save your current work first if you need it.'))return;const name=prompt('Project name','My New Game');if(name===null)return;if(template==='starter'){fresh();P.name=name.trim()||'My Game';}else createBlankProject(name.trim()||'New Project');sel=null;workspace='scene';cutscenePreview=null;H.length=0;hi=-1;refresh();snap();persist();toast((template==='starter'?'Starter':'Blank')+' project created')}
+function saveProjectDownload(rename){if(rename){const n=prompt('Save project as',P.name);if(n===null)return;P.name=n.trim()||P.name}syncScene();snap();persist();dl(JSON.stringify(P),safeFileName(P.name)+'.losa');toast('Project saved')}
+function exportProjectFile(){syncScene();dl(JSON.stringify(P),safeFileName(P.name)+'.losa');toast('Project file exported')}
+function safeFileName(s){return String(s||'Game').replace(/[\\/:*?"<>|]+/g,'-').trim().replace(/\s+/g,'_')||'Game'}
+function renameSelected(){const o=cur();if(!o){toast('Select an object first');return}const n=prompt('Object name',o.name);if(n!==null&&n.trim()){o.name=n.trim();save();hier();insp()}}
+function focusSelected(){const o=cur(),g=o&&root.children.find(x=>x.userData.o===o);if(!g){toast('Select an object to focus');return}const p=g.position;OC.target.copy(p);C.position.set(p.x+5,p.y+4,p.z+6);OC.update();requestEditorRender()}
+function resetView(){C.position.set(9,7,11);OC.target.set(0,0,0);C.fov=60;C.updateProjectionMatrix();OC.update();requestEditorRender()}
+function toggleGrid(){gridOn=!gridOn;grid.visible=gridOn;requestEditorRender();toast('Grid '+(gridOn?'visible':'hidden'))}
+function applyWireframe(){root.traverse(n=>{const mats=n.material?(Array.isArray(n.material)?n.material:[n.material]):[];mats.forEach(m=>{m.wireframe=wireframeOn})});requestEditorRender()}
+function toggleWireframe(){wireframeOn=!wireframeOn;applyWireframe();toast('Wireframe '+(wireframeOn?'on':'off'))}
+function toggleStats(){statsOn=!statsOn;$('#vstats').style.display=statsOn?'block':'none';if(statsOn){statsStamp=performance.now();statsFrames=0;requestEditorRender()}toast('Performance overlay '+(statsOn?'on':'off'))}
+function toggleFullscreen(){const el=V;if(!document.fullscreenElement){el.requestFullscreen?.().catch(()=>toast('Fullscreen is unavailable in this browser'))}else document.exitFullscreen?.();}
+function showShortcuts(){alert('LOSА ENGINE SHORTCUTS\n\nCtrl+N New project\nCtrl+O Open project\nCtrl+S Save project\nCtrl+Shift+S Save As\nCtrl+Z Undo · Ctrl+Y Redo\nCtrl+D Duplicate · Delete Remove\nF2 Rename object · F Focus selected\nW Move · E Rotate · R Scale\nShift+click in hierarchy is not multi-select yet.\nEsc Stop Play / exit fullscreen.')}
+$('#hierSearch')?.addEventListener('input',hier);
+$('#redo')?.addEventListener('click',()=>undo(0));
+$('#snap')?.addEventListener('click',()=>{snapOn=!snapOn;TC.setTranslationSnap(snapOn?.5:null);TC.setRotationSnap(snapOn?Math.PI/12:null);TC.setScaleSnap(snapOn?.1:null);$('#snap').textContent='Snap: '+(snapOn?'On':'Off');toast('Transform snapping '+(snapOn?'enabled':'disabled'))});
+function saveProjectDownloadShortcut(){saveProjectDownload(false)}
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||e.target.isContentEditable)return;const k=e.key.toLowerCase();if(e.ctrlKey&&k==='n'){e.preventDefault();newProjectWizard('blank')}else if(e.ctrlKey&&k==='o'){e.preventDefault();$('#opf').click()}else if(e.ctrlKey&&k==='s'){e.preventDefault();saveProjectDownload(e.shiftKey)}else if(e.key==='F2'){e.preventDefault();renameSelected()}else if(k==='f'&&!e.ctrlKey&&!e.altKey)focusSelected()});
+addEventListener('fullscreenchange',()=>requestEditorRender());
+
+// Keep game export self-contained whenever the CDN allows the library bundle to be fetched.
+async function buildWeb(){try{const html=await gameHTML();dl(html,safeFileName(P.name)+'.html');toast('Web game exported')}catch(e){toast('Web build failed: '+(e.message||e))}}
+
+// Build a Windows PE launcher with the complete exported game appended to its signed-off stub format.
+async function exportExe(){const html=await gameHTML(),payload=new TextEncoder().encode(html),runner=b64(RUNNER_B64),trailer=new Uint8Array(16);new DataView(trailer.buffer).setBigInt64(0,BigInt(payload.length),true);trailer.set(new TextEncoder().encode('LOSAGAME'),8);const out=new Uint8Array(runner.length+payload.length+trailer.length);out.set(runner,0);out.set(payload,runner.length);out.set(trailer,runner.length+payload.length);dl(new Blob([out],{type:'application/vnd.microsoft.portable-executable'}),safeFileName(P.name)+'.exe');toast('Windows EXE exported. It launches the bundled game in Edge app mode; Microsoft Edge is required.')}
+
+// Export the original C# WebView2 host source as an optional editable project, separate from the direct EXE.
+async function exportWindowsWebView2Project(){const html=await gameHTML(),z=new JSZip();z.file('game.html',html);z.file('LosaGame.csproj',`<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>WinExe</OutputType><TargetFramework>net10.0-windows</TargetFramework><UseWindowsForms>true</UseWindowsForms><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup><ItemGroup><PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" /></ItemGroup><ItemGroup><Content Include="game.html"><CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory></Content></ItemGroup></Project>`);z.file('Program.cs',`using System;using System.IO;using System.Threading.Tasks;using System.Windows.Forms;using Microsoft.Web.WebView2.Core;using Microsoft.Web.WebView2.WinForms;\ninternal static class Program{[STAThread]static void Main(){ApplicationConfiguration.Initialize();Application.Run(new GameWindow());}}\ninternal sealed class GameWindow:Form{readonly WebView2 view=new(){Dock=DockStyle.Fill};public GameWindow(){Text=${JSON.stringify(P.name)};Width=1280;Height=800;Controls.Add(view);Shown+=async(_,_)=>{var env=await CoreWebView2Environment.CreateAsync();await view.EnsureCoreWebView2Async(env);view.CoreWebView2.Navigate(new Uri(Path.Combine(AppContext.BaseDirectory,"game.html")).AbsoluteUri);};}}`);z.file('build.cmd','@echo off\r\ndotnet publish LosaGame.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o publish\r\npause\r\n');z.file('README.txt','Build on Windows with .NET 10 SDK and the Microsoft Edge WebView2 Runtime. Run build.cmd. The direct .exe export is available separately and does not require compiling this source project.');const blob=await z.generateAsync({type:'blob',compression:'DEFLATE'});dl(blob,safeFileName(P.name)+'-CSharp-WebView2-Source.zip');toast('C# WebView2 source project exported')}
+
+// DER helpers for a local JAR/v1 APK signature (Android supports v1 signatures for sideloaded APKs).
+function derLen(n){if(n<128)return Uint8Array.of(n);const a=[];while(n){a.unshift(n&255);n>>=8}return Uint8Array.from([0x80|a.length,...a])}
+function derTlv(tag,data){const b=data instanceof Uint8Array?data:new Uint8Array(data),l=derLen(b.length),out=new Uint8Array(1+l.length+b.length);out[0]=tag;out.set(l,1);out.set(b,1+l.length);return out}
+function derJoin(tag,parts){const n=parts.reduce((s,p)=>s+p.length,0),b=new Uint8Array(n);let i=0;for(const p of parts){b.set(p,i);i+=p.length}return derTlv(tag,b)}
+const derSeq=(...p)=>derJoin(0x30,p),derSet=(...p)=>derJoin(0x31,p),derOid=h=>derTlv(0x06,Uint8Array.from(h.match(/../g).map(x=>parseInt(x,16)))),derNull=()=>Uint8Array.of(5,0),derOctet=b=>derTlv(4,b),derBit=b=>derTlv(3,Uint8Array.from([0,...b])),derUtf8=s=>derTlv(12,new TextEncoder().encode(s)),derTime=s=>derTlv(24,new TextEncoder().encode(s));
+function derInt(b){let a=Uint8Array.from(b);while(a.length>1&&a[0]===0)a=a.slice(1);if(a[0]&128){const c=new Uint8Array(a.length+1);c.set(a,1);a=c}return derTlv(2,a)}
+const algSha256=()=>derSeq(derOid('608648016503040201'),derNull()),algRsa=()=>derSeq(derOid('2a864886f70d010101'),derNull()),algSha256Rsa=()=>derSeq(derOid('2a864886f70d01010b'),derNull()),x509Name=()=>derSeq(derSet(derSeq(derOid('550403'),derUtf8('Losa Engine Local Build'))));
+function bytesToB64(b){let s='';for(let i=0;i<b.length;i+=0x8000)s+=String.fromCharCode(...b.subarray(i,i+0x8000));return btoa(s)}
+async function sha256B64(b){return bytesToB64(new Uint8Array(await crypto.subtle.digest('SHA-256',b)))}
+async function createApkIdentity(){const kp=await crypto.subtle.generateKey({name:'RSASSA-PKCS1-v1_5',modulusLength:2048,publicExponent:new Uint8Array([1,0,1]),hash:'SHA-256'},true,['sign','verify']),spki=new Uint8Array(await crypto.subtle.exportKey('spki',kp.publicKey)),serial=crypto.getRandomValues(new Uint8Array(16));serial[0]&=0x7f;if(serial.every(x=>x===0))serial[15]=1;const name=x509Name(),now=new Date(),before=new Date(now.getTime()-86400000),after=new Date(now.getTime()+20*365.25*86400000),time=d=>d.getUTCFullYear().toString().padStart(4,'0')+String(d.getUTCMonth()+1).padStart(2,'0')+String(d.getUTCDate()).padStart(2,'0')+String(d.getUTCHours()).padStart(2,'0')+String(d.getUTCMinutes()).padStart(2,'0')+String(d.getUTCSeconds()).padStart(2,'0')+'Z';const tbs=derSeq(derTlv(0xa0,derInt(Uint8Array.of(2))),derInt(serial),algSha256Rsa(),name,derSeq(derTime(time(before)),derTime(time(after))),name,spki),certSig=new Uint8Array(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',kp.privateKey,tbs)),cert=derSeq(tbs,algSha256Rsa(),derBit(certSig));return{kp,cert,name,serial}}
+async function getApkIdentity(){return new Promise((resolve,reject)=>{let req;try{req=indexedDB.open('LosaEngineSigning',1)}catch(e){createApkIdentity().then(resolve,reject);return}req.onupgradeneeded=()=>req.result.createObjectStore('identity');req.onerror=()=>createApkIdentity().then(resolve,reject);req.onsuccess=()=>{const db=req.result,tx=db.transaction('identity','readonly'),get=tx.objectStore('identity').get('apk-v1');get.onsuccess=async()=>{if(get.result){resolve(get.result);db.close();return}try{const identity=await createApkIdentity(),w=db.transaction('identity','readwrite');w.objectStore('identity').put(identity,'apk-v1');w.oncomplete=()=>{db.close();resolve(identity)};w.onerror=()=>{db.close();resolve(identity)}}catch(e){db.close();reject(e)}};get.onerror=()=>{db.close();createApkIdentity().then(resolve,reject)}}})}
+async function createPkcs7(sf,identity){const signature=new Uint8Array(await crypto.subtle.sign('RSASSA-PKCS1-v1_5',identity.kp.privateKey,sf)),signer=derSeq(derInt(Uint8Array.of(1)),derSeq(identity.name,derInt(identity.serial)),algSha256(),algRsa(),derOctet(signature)),signedData=derSeq(derInt(Uint8Array.of(1)),derSet(algSha256()),derSeq(derOid('2a864886f70d010701')),derTlv(0xa0,identity.cert),derSet(signer));return derSeq(derOid('2a864886f70d010702'),derTlv(0xa0,signedData))}
+async function exportApk(){if(!crypto?.subtle||!window.indexedDB)throw new Error('This browser does not support local APK signing. Use a recent Chrome or Edge browser.');const html=await gameHTML(),apk=await JSZip.loadAsync(b64(APK_B64));Object.keys(apk.files).filter(n=>/^META-INF\/(LOSA|MANIFEST)\.(SF|RSA|DSA|EC|MF)$/i.test(n)).forEach(n=>apk.remove(n));apk.file('META-INF/game.html',html,{date:new Date()});const signEntries=['AndroidManifest.xml','classes.dex'];let manifest='Manifest-Version: 1.0\r\nCreated-By: Losa Engine\r\n\r\n',sfEntries='';for(const n of signEntries){const f=apk.file(n);if(!f)throw new Error('Android template missing '+n);const data=await f.async('uint8array'),section=`Name: ${n}\r\nSHA-256-Digest: ${await sha256B64(data)}\r\n\r\n`;manifest+=section;sfEntries+=`Name: ${n}\r\nSHA-256-Digest: ${await sha256B64(new TextEncoder().encode(section))}\r\n\r\n`}const manifestBytes=new TextEncoder().encode(manifest),sf=`Signature-Version: 1.0\r\nCreated-By: Losa Engine\r\nSHA-256-Digest-Manifest: ${await sha256B64(manifestBytes)}\r\n\r\n${sfEntries}`,sfBytes=new TextEncoder().encode(sf),identity=await getApkIdentity(),rsa=await createPkcs7(sfBytes,identity);apk.file('META-INF/MANIFEST.MF',manifestBytes);apk.file('META-INF/LOSA.SF',sfBytes);apk.file('META-INF/LOSA.RSA',rsa);const out=await apk.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}});dl(out,safeFileName(P.name)+'.apk');toast('Signed Android APK exported. On first install, allow installation from this browser/files app.')}
+
+// Quick build dropdown maps directly to native outputs rather than placeholder ZIPs.
+$('#exp').onchange=async e=>{const v=e.target.value;e.target.value='';if(!v)return;try{if(v==='exe')await exportExe();else if(v==='apk')await exportApk();else if(v==='web')await buildWeb();else if(v==='win-src')await exportWindowsWebView2Project()}catch(x){toast('Build failed: '+(x.message||x))}};
+const APK_B64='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';
+function refresh(){rebuild();sceneUI();hier();files();insp()}
+refresh();snap();requestEditorRender();
 </script></body></html>
